@@ -1,0 +1,23 @@
+{
+  "app.title": "LadePlan – kontrola pojemności lawety",
+  "app.name": "LadePlan",
+  "nav.lang_label": "Wybór języka",
+  "nav.code_pl": "PL",
+  "nav.code_de": "DE",
+  "nav.code_en": "EN",
+  "nav.lang_pl": "Polski",
+  "nav.lang_de": "Deutsch",
+  "nav.lang_en": "English",
+  "home.tagline": "Kontrola pojemności lawety w 10 sekund przy przyjmowaniu zlecenia.",
+  "home.intro": "Wpisz auta, wybierz lawety i od razu sprawdź, czy wszystko się zmieści i jak podzielić auta na trasy.",
+  "home.status": "Wersja rozwojowa – funkcje pojawią się w kolejnych etapach.",
+  "home.features_title": "Co będzie potrafił LadePlan",
+  "feature.capacity.title": "Sprawdzenie pojemności",
+  "feature.capacity.text": "Czy te auta zmieszczą się na wybrane lawety? Z powodem, jeśli nie.",
+  "feature.schema.title": "Schemat załadunku",
+  "feature.schema.text": "Rozmieszczenie aut na platformach z uwzględnieniem kolejności rozładunku.",
+  "feature.ladeliste.title": "Lista załadunku",
+  "feature.ladeliste.text": "Ladeliste dla kierowcy do wydruku w języku polskim, niemieckim i angielskim.",
+  "footer.disclaimer": "Plan orientacyjny – ostateczną decyzję podejmuje kierowca.",
+  "footer.demo_note": "Dane w wersji demo są fikcyjne."
+}

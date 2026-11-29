@@ -1,0 +1,23 @@
+{
+  "app.title": "LadePlan – Kapazitätsprüfung für Autotransporter",
+  "app.name": "LadePlan",
+  "nav.lang_label": "Sprachauswahl",
+  "nav.code_pl": "PL",
+  "nav.code_de": "DE",
+  "nav.code_en": "EN",
+  "nav.lang_pl": "Polski",
+  "nav.lang_de": "Deutsch",
+  "nav.lang_en": "English",
+  "home.tagline": "Kapazität des Autotransporters in 10 Sekunden prüfen – direkt bei der Auftragsannahme.",
+  "home.intro": "Fahrzeuge eingeben, Transporter wählen und sofort sehen, ob alles passt und wie die Fahrzeuge auf die Touren verteilt werden.",
+  "home.status": "Entwicklungsversion – Funktionen folgen in den nächsten Etappen.",
+  "home.features_title": "Was LadePlan können wird",
+  "feature.capacity.title": "Kapazitätsprüfung",
+  "feature.capacity.text": "Passen diese Fahrzeuge auf die gewählten Transporter? Mit Begründung, falls nicht.",
+  "feature.schema.title": "Ladeschema",
+  "feature.schema.text": "Verteilung der Fahrzeuge auf die Ladeebenen unter Berücksichtigung der Entladereihenfolge.",
+  "feature.ladeliste.title": "Ladeliste",
+  "feature.ladeliste.text": "Ladeliste für den Fahrer zum Ausdrucken auf Polnisch, Deutsch und Englisch.",
+  "footer.disclaimer": "Unverbindlicher Plan – die endgültige Entscheidung trifft der Fahrer.",
+  "footer.demo_note": "Die Daten in der Demoversion sind fiktiv."
+}

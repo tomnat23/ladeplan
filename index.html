@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl" class="i18n-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="app.title"></title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M5 21h22v3H5zM7 12h18v3H7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo" data-i18n="app.name"></span>
+      <nav class="lang-switch" role="group" data-i18n-attr="aria-label:nav.lang_label">
+        <button type="button" data-lang="pl" aria-pressed="false" data-i18n="nav.code_pl" data-i18n-attr="aria-label:nav.lang_pl;title:nav.lang_pl"></button>
+        <button type="button" data-lang="de" aria-pressed="false" data-i18n="nav.code_de" data-i18n-attr="aria-label:nav.lang_de;title:nav.lang_de"></button>
+        <button type="button" data-lang="en" aria-pressed="false" data-i18n="nav.code_en" data-i18n-attr="aria-label:nav.lang_en;title:nav.lang_en"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="home.tagline"></h1>
+      <p class="intro" data-i18n="home.intro"></p>
+      <p class="status" data-i18n="home.status"></p>
+    </section>
+
+    <section class="features">
+      <h2 data-i18n="home.features_title"></h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3 data-i18n="feature.capacity.title"></h3>
+          <p data-i18n="feature.capacity.text"></p>
+        </article>
+        <article class="feature">
+          <h3 data-i18n="feature.schema.title"></h3>
+          <p data-i18n="feature.schema.text"></p>
+        </article>
+        <article class="feature">
+          <h3 data-i18n="feature.ladeliste.title"></h3>
+          <p data-i18n="feature.ladeliste.text"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer" data-i18n="footer.disclaimer"></p>
+      <p class="demo-note" data-i18n="footer.demo_note"></p>
+    </div>
+  </footer>
+</body>
+</html>

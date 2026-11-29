@@ -1,0 +1,90 @@
+// i18n – przełącznik języka. Wszystkie teksty interfejsu pochodzą z plików lang/*.json.
+// Ścieżki względne, żeby strona działała w podkatalogu GitHub Pages (/ladeplan/).
+
+export const SUPPORTED_LANGS = ['pl', 'de', 'en'];
+export const DEFAULT_LANG = 'pl';
+const STORAGE_KEY = 'ladeplan.lang';
+
+const cache = new Map();
+let currentLang = DEFAULT_LANG;
+let dict = {};
+
+async function loadDict(lang) {
+  if (cache.has(lang)) return cache.get(lang);
+  const url = new URL(`../lang/${lang}.json`, import.meta.url);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`i18n: nie udało się wczytać ${url} (${res.status})`);
+  const data = await res.json();
+  cache.set(lang, data);
+  return data;
+}
+
+function readStoredLang() {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeLang(lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // localStorage niedostępny (np. tryb prywatny) – język działa tylko w tej sesji.
+  }
+}
+
+export function detectLang() {
+  const stored = readStoredLang();
+  if (SUPPORTED_LANGS.includes(stored)) return stored;
+  const browser = (navigator.language || '').slice(0, 2).toLowerCase();
+  if (SUPPORTED_LANGS.includes(browser)) return browser;
+  return DEFAULT_LANG;
+}
+
+export function t(key) {
+  if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+  console.warn(`i18n: brak klucza "${key}" w lang/${currentLang}.json`);
+  return key;
+}
+
+export function getLang() {
+  return currentLang;
+}
+
+export function applyTranslations(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  // data-i18n-attr="aria-label:klucz;title:inny.klucz"
+  root.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+    el.dataset.i18nAttr.split(';').forEach((pair) => {
+      const [attr, key] = pair.split(':').map((s) => s.trim());
+      if (attr && key) el.setAttribute(attr, t(key));
+    });
+  });
+}
+
+function updateSwitcher() {
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
+  });
+}
+
+export async function setLang(lang) {
+  if (!SUPPORTED_LANGS.includes(lang)) lang = DEFAULT_LANG;
+  dict = await loadDict(lang);
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  applyTranslations();
+  updateSwitcher();
+  storeLang(lang);
+  document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+}
+
+export function initLangSwitcher() {
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+}

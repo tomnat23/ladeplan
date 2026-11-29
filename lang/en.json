@@ -1,0 +1,23 @@
+{
+  "app.title": "LadePlan – car transporter capacity check",
+  "app.name": "LadePlan",
+  "nav.lang_label": "Language selection",
+  "nav.code_pl": "PL",
+  "nav.code_de": "DE",
+  "nav.code_en": "EN",
+  "nav.lang_pl": "Polski",
+  "nav.lang_de": "Deutsch",
+  "nav.lang_en": "English",
+  "home.tagline": "Check car transporter capacity in 10 seconds while taking the order.",
+  "home.intro": "Enter the cars, choose the transporters and see right away whether everything fits and how to split the cars across routes.",
+  "home.status": "Development version – features will arrive in the next stages.",
+  "home.features_title": "What LadePlan will do",
+  "feature.capacity.title": "Capacity check",
+  "feature.capacity.text": "Will these cars fit on the selected transporters? With the reason if they don't.",
+  "feature.schema.title": "Loading diagram",
+  "feature.schema.text": "Placement of cars on the decks, taking the unloading order into account.",
+  "feature.ladeliste.title": "Loading list",
+  "feature.ladeliste.text": "Ladeliste for the driver, printable in Polish, German and English.",
+  "footer.disclaimer": "Indicative plan – the driver makes the final decision.",
+  "footer.demo_note": "Data in the demo version is fictitious."
+}
