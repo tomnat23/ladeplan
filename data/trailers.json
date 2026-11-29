@@ -1,0 +1,1061 @@
+{
+  "wersja": 1,
+  "zrodlo_danych": "docs/1_dane_z_researchu.md (stan 29.11.2026). Limity pozycji to szacunki – producenci nie publikują geometrii stanowisk.",
+  "profile": [
+    {
+      "id": "lohr-eurolohr-200",
+      "nazwa": "Lohr Eurolohr 200 (2.53)",
+      "producent": "Lohr",
+      "konfiguracja": "Krótki ciągnik ze zdejmowaną zabudową + przyczepa 2-osiowa do 12 m",
+      "rodzaj_zestawu": "z_przyczepa",
+      "pojemnosc_aut": 10,
+      "regula_wysokich": "wysokie_na_gore",
+      "uwagi": "Górne pozycje ogranicza tylko linia 4,00 m, dlatego wysokie auta idą na górę. Ładowność przyczepy przyjęta ostrożnie: DMC 19 000 kg − masa własna 9 600 kg = 9 400 kg (research podaje ok. 9 800 kg). Geometria pozycji: szacunek do kalibracji.",
+      "jednostki": [
+        {
+          "typ": "ciezarowka",
+          "ladownosc_kg": {
+            "wartosc": 6900,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 11100,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 6500,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2300,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "T1",
+              "poziom": "nad_kabina",
+              "max_dlugosc_mm": {
+                "wartosc": 4300,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2000,
+                "zrodlo": "szacunek"
+              },
+              "para": null,
+              "max_suma_wysokosci_pary_mm": null,
+              "kolejnosc_rozladunku": 10
+            },
+            {
+              "kod": "T2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1900,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "T3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 8
+            },
+            {
+              "kod": "T3",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "T2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 9
+            },
+            {
+              "kod": "T4",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4600,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": null,
+              "max_suma_wysokosci_pary_mm": null,
+              "kolejnosc_rozladunku": 7
+            }
+          ]
+        },
+        {
+          "typ": "przyczepa",
+          "ladownosc_kg": {
+            "wartosc": 9400,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 9600,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 12000,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2300,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "R1",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1950,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2200,
+                "zrodlo": "szacunek"
+              },
+              "para": "R4",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 5
+            },
+            {
+              "kod": "R2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1950,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2200,
+                "zrodlo": "szacunek"
+              },
+              "para": "R5",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 3
+            },
+            {
+              "kod": "R3",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1950,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2200,
+                "zrodlo": "szacunek"
+              },
+              "para": "R6",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 1
+            },
+            {
+              "kod": "R4",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "R1",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 6
+            },
+            {
+              "kod": "R5",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "R2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 4
+            },
+            {
+              "kod": "R6",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "R3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rolfo-ego-539",
+      "nazwa": "Rolfo EGO 539",
+      "producent": "Rolfo",
+      "konfiguracja": "Ciężarówka 3-osiowa + przyczepa, zestaw 18,75 m (6,2 m + 12,5 m)",
+      "rodzaj_zestawu": "z_przyczepa",
+      "pojemnosc_aut": 12,
+      "regula_wysokich": "ciezkie_na_dol",
+      "uwagi": "11 dużych / 12 małych aut. 3 000 kg na platformę (dane producenta, oznaczone jako szacunek do kalibracji). Zabudowa 3,7 t, przyczepa 10,8 t. Reguła „ciężkie na dół” przyjęta roboczo. Przy pełnym załadunku ograniczeniem może być DMC zestawu 40 t.",
+      "jednostki": [
+        {
+          "typ": "ciezarowka",
+          "ladownosc_kg": {
+            "wartosc": 7500,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 14500,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 6200,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2300,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "T1",
+              "poziom": "nad_kabina",
+              "max_dlugosc_mm": {
+                "wartosc": 4500,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1550,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": null,
+              "max_suma_wysokosci_pary_mm": null,
+              "kolejnosc_rozladunku": 12
+            },
+            {
+              "kod": "T2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "T4",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 10
+            },
+            {
+              "kod": "T3",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "T5",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 8
+            },
+            {
+              "kod": "T4",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "T2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 11
+            },
+            {
+              "kod": "T5",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "T3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 9
+            }
+          ]
+        },
+        {
+          "typ": "przyczepa",
+          "ladownosc_kg": {
+            "wartosc": 9500,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 10800,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 12500,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2300,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "R1",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4500,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R5",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 6
+            },
+            {
+              "kod": "R2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4500,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R6",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 4
+            },
+            {
+              "kod": "R3",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4500,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R7",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 2
+            },
+            {
+              "kod": "R4",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4200,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": null,
+              "max_suma_wysokosci_pary_mm": null,
+              "kolejnosc_rozladunku": 1
+            },
+            {
+              "kod": "R5",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R1",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 7
+            },
+            {
+              "kod": "R6",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 5
+            },
+            {
+              "kod": "R7",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "R3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3300,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kassbohrer-metago-pro",
+      "nazwa": "Kässbohrer metago pro",
+      "producent": "Kässbohrer",
+      "konfiguracja": "Ciężarówka z zabudową + przyczepa 2-osiowa",
+      "rodzaj_zestawu": "z_przyczepa",
+      "pojemnosc_aut": 9,
+      "regula_wysokich": "wysokie_na_gore",
+      "uwagi": "Wysokość wjazdu: M1 2 050 mm, M4 i M5 1 900 mm, przyczepa 2 240 mm. Przejazd ciężarówki: 2 405 mm (góra), 2 325 mm (dół); przyczepa: 2 000 mm między kołami. Zabudowa 4 450–5 350 kg (przyjęto górną wartość), przyczepa 6 850–7 750 kg (przyjęto górną wartość). Pozostała geometria: szacunek.",
+      "jednostki": [
+        {
+          "typ": "ciezarowka",
+          "ladownosc_kg": {
+            "wartosc": 8000,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 13350,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 7500,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2325,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "M1",
+              "poziom": "nad_kabina",
+              "max_dlugosc_mm": {
+                "wartosc": 4500,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 2050,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": null,
+              "max_suma_wysokosci_pary_mm": null,
+              "szerokosc_przejazdu_mm": {
+                "wartosc": 2405,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 9
+            },
+            {
+              "kod": "M2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "M4",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3500,
+                "zrodlo": "szacunek"
+              },
+              "szerokosc_przejazdu_mm": {
+                "wartosc": 2405,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 7
+            },
+            {
+              "kod": "M3",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "M5",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3500,
+                "zrodlo": "szacunek"
+              },
+              "szerokosc_przejazdu_mm": {
+                "wartosc": 2405,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 5
+            },
+            {
+              "kod": "M4",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1900,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2800,
+                "zrodlo": "szacunek"
+              },
+              "para": "M2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3500,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 8
+            },
+            {
+              "kod": "M5",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4700,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1900,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2800,
+                "zrodlo": "szacunek"
+              },
+              "para": "M3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3500,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 6
+            }
+          ]
+        },
+        {
+          "typ": "przyczepa",
+          "ladownosc_kg": {
+            "wartosc": 10000,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 7750,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 10300,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2000,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "A1",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "A3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3600,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 3
+            },
+            {
+              "kod": "A2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1600,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "A4",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3600,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 1
+            },
+            {
+              "kod": "A3",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 2240,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2800,
+                "zrodlo": "szacunek"
+              },
+              "para": "A1",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3600,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 4
+            },
+            {
+              "kod": "A4",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 2240,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2800,
+                "zrodlo": "szacunek"
+              },
+              "para": "A2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3600,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciagnik-naczepa-ogolny",
+      "nazwa": "Ciągnik + naczepa (ogólny)",
+      "nazwa_klucz": "trailer.generic_name",
+      "producent": "ogólny (np. Rolfo Formula, FVG TA-36)",
+      "konfiguracja": "Ciągnik siodłowy z naczepą do przewozu aut, zestaw 16,50 m",
+      "rodzaj_zestawu": "ciagnik_naczepa",
+      "pojemnosc_aut": 8,
+      "regula_wysokich": "ciezkie_na_dol",
+      "uwagi": "Ciągnik nie wiezie aut. Naczepa ok. 10,8 t masy własnej. Profil ogólny – przed użyciem dopasuj do konkretnej naczepy.",
+      "masa_ciagnika_kg": {
+        "wartosc": 7500,
+        "zrodlo": "szacunek"
+      },
+      "jednostki": [
+        {
+          "typ": "naczepa",
+          "ladownosc_kg": {
+            "wartosc": 18000,
+            "zrodlo": "szacunek"
+          },
+          "masa_wlasna_kg": {
+            "wartosc": 10800,
+            "zrodlo": "szacunek"
+          },
+          "dlugosc_mm": {
+            "wartosc": 13600,
+            "zrodlo": "szacunek"
+          },
+          "szerokosc_przejazdu_mm": {
+            "wartosc": 2300,
+            "zrodlo": "szacunek"
+          },
+          "pozycje": [
+            {
+              "kod": "N1",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "N5",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 7
+            },
+            {
+              "kod": "N2",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "N6",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 5
+            },
+            {
+              "kod": "N3",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "N7",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 3
+            },
+            {
+              "kod": "N4",
+              "poziom": "gora",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1650,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 2500,
+                "zrodlo": "szacunek"
+              },
+              "para": "N8",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 1
+            },
+            {
+              "kod": "N5",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "N1",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 8
+            },
+            {
+              "kod": "N6",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "N2",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 6
+            },
+            {
+              "kod": "N7",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "N3",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 4
+            },
+            {
+              "kod": "N8",
+              "poziom": "dol",
+              "max_dlugosc_mm": {
+                "wartosc": 4800,
+                "zrodlo": "szacunek"
+              },
+              "max_wysokosc_mm": {
+                "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "max_masa_kg": {
+                "wartosc": 3000,
+                "zrodlo": "szacunek"
+              },
+              "para": "N4",
+              "max_suma_wysokosci_pary_mm": {
+                "wartosc": 3400,
+                "zrodlo": "szacunek"
+              },
+              "kolejnosc_rozladunku": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "ladeplan",
+  "version": "0.2.0",
+  "private": true,
+  "description": "LadePlan – kontrola pojemności lawety (PL/DE/EN)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "python -m http.server 8000"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

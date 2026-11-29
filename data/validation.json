@@ -1,0 +1,36 @@
+{
+  "wersja": 1,
+  "opis": "Realne zakresy wartości do walidacji danych (kontrola wiarygodności, nie przepisy). Wszystkie wartości w mm albo kg.",
+  "przyczepy": {
+    "pojemnosc_aut": { "min": 1, "max": 14 },
+    "jednostka_ladownosc_kg": { "min": 1000, "max": 20000 },
+    "jednostka_masa_wlasna_kg": { "min": 2000, "max": 20000 },
+    "jednostka_dlugosc_mm": { "min": 4000, "max": 14000 },
+    "masa_ciagnika_kg": { "min": 5000, "max": 12000 },
+    "szerokosc_przejazdu_mm": { "min": 1800, "max": 2600 },
+    "pozycja_max_dlugosc_mm": { "min": 3000, "max": 6500 },
+    "pozycja_max_wysokosc_mm": { "min": 1200, "max": 2800 },
+    "pozycja_max_masa_kg": { "min": 1000, "max": 3500 },
+    "pozycja_max_suma_wysokosci_pary_mm": { "min": 2400, "max": 4500 },
+    "kolejnosc_rozladunku": { "min": 1, "max": 14 }
+  },
+  "auta": {
+    "dlugosc_mm": { "min": 2500, "max": 7000 },
+    "szerokosc_mm": { "min": 1400, "max": 2300 },
+    "szerokosc_lusterka_mm": { "min": 1500, "max": 2700 },
+    "wysokosc_mm": { "min": 1200, "max": 3000 },
+    "masa_kg": { "min": 500, "max": 4500 },
+    "rozstaw_osi_mm": { "min": 1700, "max": 4500 },
+    "przeswit_mm": { "min": 80, "max": 350 }
+  },
+  "przepisy": {
+    "max_wysokosc_mm": { "min": 3500, "max": 4500 },
+    "max_dlugosc_mm": { "min": 10000, "max": 25000 },
+    "wysieg_mm": { "min": 0, "max": 3500 },
+    "krotka_trasa_km": { "min": 1, "max": 1000 },
+    "max_dmc_zestawu_kg": { "min": 10000, "max": 60000 },
+    "margines_wysokosci_mm": { "min": 0, "max": 300 },
+    "ostrzezenie_szerokosc_mm": { "min": 1500, "max": 2600 },
+    "ostrzezenie_masa_auta_kg": { "min": 1000, "max": 10000 }
+  }
+}

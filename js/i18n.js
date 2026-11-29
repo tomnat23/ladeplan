@@ -43,10 +43,30 @@ export function detectLang() {
   return DEFAULT_LANG;
 }
 
-export function t(key) {
-  if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-  console.warn(`i18n: brak klucza "${key}" w lang/${currentLang}.json`);
-  return key;
+// t('klucz', { nazwa: 'X', pole: '@col.max_masa_kg' }) – parametr zaczynający się od '@' jest kluczem
+// i zostaje przetłumaczony, dzięki czemu złożone komunikaty też zmieniają język.
+export function t(key, params) {
+  if (!Object.prototype.hasOwnProperty.call(dict, key)) {
+    console.warn(`i18n: brak klucza "${key}" w lang/${currentLang}.json`);
+    return key;
+  }
+  const text = dict[key];
+  if (!params) return text;
+  return text.replace(/\{(\w+)\}/g, (m, name) => {
+    if (!(name in params)) return m;
+    const v = params[name];
+    // Zagnieżdżony klucz dostaje te same parametry (np. komunikat błędu z {value}, {min}, {max}).
+    return typeof v === 'string' && v.startsWith('@') ? t(v.slice(1), params) : String(v);
+  });
+}
+
+// Ustawia na elemencie klucz (i parametry) – tekst przetłumaczy się też po zmianie języka.
+export function bindText(el, key, params) {
+  el.dataset.i18n = key;
+  if (params) el.dataset.i18nParams = JSON.stringify(params);
+  else delete el.dataset.i18nParams;
+  el.textContent = t(key, params);
+  return el;
 }
 
 export function getLang() {
@@ -55,7 +75,8 @@ export function getLang() {
 
 export function applyTranslations(root = document) {
   root.querySelectorAll('[data-i18n]').forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
+    const params = el.dataset.i18nParams ? JSON.parse(el.dataset.i18nParams) : undefined;
+    el.textContent = t(el.dataset.i18n, params);
   });
   // data-i18n-attr="aria-label:klucz;title:inny.klucz"
   root.querySelectorAll('[data-i18n-attr]').forEach((el) => {

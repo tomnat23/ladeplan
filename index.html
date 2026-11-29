@@ -11,7 +11,11 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <span class="logo" data-i18n="app.name"></span>
+      <a class="logo" href="#/" data-i18n="app.name"></a>
+      <nav class="main-nav" data-i18n-attr="aria-label:nav.main_label">
+        <a href="#/" data-nav="start" data-i18n="nav.home"></a>
+        <a href="#/lawety" data-nav="lawety" data-i18n="nav.trailers"></a>
+      </nav>
       <nav class="lang-switch" role="group" data-i18n-attr="aria-label:nav.lang_label">
         <button type="button" data-lang="pl" aria-pressed="false" data-i18n="nav.code_pl" data-i18n-attr="aria-label:nav.lang_pl;title:nav.lang_pl"></button>
         <button type="button" data-lang="de" aria-pressed="false" data-i18n="nav.code_de" data-i18n-attr="aria-label:nav.lang_de;title:nav.lang_de"></button>
@@ -21,6 +25,7 @@
   </header>
 
   <main class="container">
+    <div data-route="start">
     <section class="hero">
       <h1 data-i18n="home.tagline"></h1>
       <p class="intro" data-i18n="home.intro"></p>
@@ -43,6 +48,15 @@
           <p data-i18n="feature.ladeliste.text"></p>
         </article>
       </div>
+      <p class="cta"><a class="button" href="#/lawety" data-i18n="home.cta_trailers"></a></p>
+    </section>
+    </div>
+
+    <section class="editor" data-route="lawety" hidden aria-labelledby="editor-title">
+      <h1 id="editor-title" data-i18n="editor.title"></h1>
+      <p class="intro" data-i18n="editor.intro"></p>
+      <p class="status-note" data-i18n="editor.estimate_note"></p>
+      <div id="trailer-editor"></div>
     </section>
   </main>
 
