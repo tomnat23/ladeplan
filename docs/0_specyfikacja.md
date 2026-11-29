@@ -84,6 +84,8 @@ Commity w formacie conventional commits (`feat:`, `fix:`, `test:`, `docs:`), po 
 | **E8** | n8n: e-mail (IMAP) i bot Telegram przyjmują zlecenia do tej samej kolejki; wysyłka planu do kierowcy na Telegram | test end-to-end na testowej grupie Telegram | `feat: E8 e-mail + Telegram` / v1.2 |
 | **E9** | WhatsApp Cloud API (po weryfikacji Meta) | test na numerze testowym | `feat: E9 WhatsApp` / v1.3 |
 | **E10** | Portfolio i sprzedaż: README, wideo demo, post na LinkedIn, wpis na Discord, 3–5 rozmów z dyspozytorami, hipoteza ceny | – | `docs: E10 portfolio` |
+| **E11** | PWA, czyli aplikacja instalowana z przeglądarki (manifest, service worker, ikona, praca offline). **Dopiero po zakończeniu projektu i wszystkich testów.** | Playwright i telefon: instalacja na Androidzie i iPhonie, działanie offline | `feat: E11 PWA` / v2.0 |
+| **E12** | (opcja, po pierwszych płacących klientach) App Store i Google Play przez Capacitor; wymaga funkcji natywnej, np. skanowania VIN aparatem albo powiadomień. Koszt: Apple 99 USD/rok, Google 25 USD jednorazowo, konto firmowe | testy na urządzeniach, przegląd w sklepach | `feat: E12 aplikacje mobilne` |
 
 **Kolejność ma znaczenie:** najpierw silnik i wynik (E4–E5), bo to jest wartość dla klienta. Import z kanałów (E7–E9) jest najdroższy i najbardziej podatny na błędy, dlatego idzie dopiero po MVP.
 
