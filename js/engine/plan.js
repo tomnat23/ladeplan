@@ -83,26 +83,31 @@ function nadmiar(powody) {
   }, 0);
 }
 
-// Dlaczego auto nie weszło: pozycja z najmniejszą liczbą (potem najmniejszym przekroczeniem) naruszonych reguł.
-function powodyNieprzydzielenia(auto, lawetyTrasy, ctx) {
+// Dlaczego auto nie weszło: wolna pozycja z najmniejszą liczbą (potem najmniejszym przekroczeniem) naruszonych reguł.
+// Każde auto dostaje inną wolną pozycję (`uzyte`), więc powody są konkretne: auto 7 – długość T4, auto 8 – ładowność (R1)…
+// Gdy wolnych pozycji jest mniej niż aut, kolejne auta dostają „brak wolnej pozycji”.
+function powodyNieprzydzielenia(auto, lawetyTrasy, ctx, uzyte) {
   const a = { nr: auto.nr, nazwa: auto.nazwa };
   if (lawetyTrasy.length === 0) return [{ kod: 'no_trailer_for_route', params: { ...a, trasa: auto.trasa } }];
   let najlepsze = null;
   for (const l of lawetyTrasy) {
     for (const { pozycja, jednostka } of pozycjeProfilu(l.profil)) {
-      if (l.przydzial[pozycja.kod]) continue;
+      const miejsce = `${l.nr}:${pozycja.kod}`;
+      if (l.przydzial[pozycja.kod] || uzyte.has(miejsce)) continue;
       const powody = [
         ...sprawdzAutoNaPozycji(auto, pozycja, jednostka, ctx),
-        ...sprawdzStan(l.profil, { ...l.przydzial, [pozycja.kod]: auto }, ctx).map((r) => ({ kod: r.kod, params: { ...a, ...r.params } })),
+        ...sprawdzStan(l.profil, { ...l.przydzial, [pozycja.kod]: auto }, ctx).map((r) => ({ kod: r.kod, params: { ...a, pozycja: pozycja.kod, ...r.params } })),
       ];
       if (powody.length === 0) continue; // pozycja dobra sama w sobie – zablokował limit przeszukiwania
       const ocena = [powody.length, nadmiar(powody)];
       if (!najlepsze || ocena[0] < najlepsze.ocena[0] || (ocena[0] === najlepsze.ocena[0] && ocena[1] < najlepsze.ocena[1])) {
-        najlepsze = { ocena, powody };
+        najlepsze = { ocena, powody, miejsce };
       }
     }
   }
-  return najlepsze ? najlepsze.powody : [{ kod: 'no_free_position', params: a }];
+  if (!najlepsze) return [{ kod: 'no_free_position', params: a }];
+  uzyte.add(najlepsze.miejsce);
+  return najlepsze.powody;
 }
 
 function wynikLawety(l, ctx) {
@@ -208,8 +213,9 @@ function planuj({ auta: pozycjeZlecenia, lawety: profile, kraj, opcje }, { rules
     }
   }
 
+  const uzyte = new Set();
   const nieprzydzielone = trasy
-    .flatMap((t) => t.pozostale.map((auto) => ({ auto, powody: powodyNieprzydzielenia(auto, t.lawety, ctx) })))
+    .flatMap((t) => [...t.pozostale].sort((a, b) => a.nr - b.nr).map((auto) => ({ auto, powody: powodyNieprzydzielenia(auto, t.lawety, ctx, uzyte) })))
     .sort((a, b) => a.auto.nr - b.auto.nr);
   const wynikiLawet = lawety.map((l) => wynikLawety(l, ctx));
   const status = bledy.length ? 'blad_danych' : nieprzydzielone.length ? 'nie_miesci_sie' : 'miesci_sie';

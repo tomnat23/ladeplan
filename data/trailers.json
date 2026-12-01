@@ -10,7 +10,7 @@
       "rodzaj_zestawu": "z_przyczepa",
       "pojemnosc_aut": 10,
       "regula_wysokich": "wysokie_na_gore",
-      "uwagi": "Górne pozycje ogranicza tylko linia 4,00 m, dlatego wysokie auta idą na górę. Ładowność przyczepy przyjęta ostrożnie: DMC 19 000 kg − masa własna 9 600 kg = 9 400 kg (research podaje ok. 9 800 kg). Geometria pozycji: szacunek do kalibracji. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych. Poprawka E4: dolne pozycje T3, R4–R6 – 1 700 mm (platformy hydrauliczne, realnie ogranicza suma pary 3 400 mm), T4 – długość 4 800 mm.",
+      "uwagi": "Górne pozycje ogranicza tylko linia 4,00 m, dlatego wysokie auta idą na górę. Ładowność przyczepy przyjęta ostrożnie: DMC 19 000 kg − masa własna 9 600 kg = 9 400 kg (research podaje ok. 9 800 kg). Geometria pozycji: szacunek do kalibracji. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych. Poprawka E4: dolne pozycje T3, R4–R6 – 1 700 mm (platformy hydrauliczne, realnie ogranicza suma pary 3 400 mm). Kalibracja z załadunków: T4 – długość 4 600 mm (6x Model Y – praktyka dyspozytora; na zestaw wchodzi 6, nie 7).",
       "jednostki": [
         {
           "typ": "ciezarowka",
@@ -111,8 +111,9 @@
               "kod": "T4",
               "poziom": "dol",
               "max_dlugosc_mm": {
-                "wartosc": 4800,
-                "zrodlo": "szacunek"
+                "wartosc": 4600,
+                "zrodlo": "z_zaladunkow",
+                "uwaga": "6x Model Y – praktyka dyspozytora"
               },
               "max_wysokosc_mm": {
                 "wartosc": 1700,

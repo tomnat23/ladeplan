@@ -33,13 +33,24 @@ describe('data/trailers.json', () => {
     expect(findBareNumbers(data)).toEqual([]);
   });
 
-  it('każdy limit ma zrodlo z dozwolonej listy, a na starcie wszystkie to „szacunek”', () => {
+  it('każdy limit ma zrodlo z dozwolonej listy; poza kalibracją z załadunków wszystkie to „szacunek”', () => {
     const limits = allLimits(data);
     expect(limits.length).toBeGreaterThan(100);
     for (const { path, limit } of limits) {
       expect(ZRODLA, path).toContain(limit.zrodlo);
-      expect(limit.zrodlo, path).toBe('szacunek');
+      if (limit.zrodlo !== 'szacunek') {
+        expect(limit.zrodlo, path).toBe('z_zaladunkow');
+        expect(limit.uwaga, path).toBeTruthy();
+      }
     }
+  });
+
+  it('kalibracja z praktyki: Eurolohr T4 – długość 4 600 mm (6x Model Y)', () => {
+    const lohr = data.profile.find((p) => p.id === 'lohr-eurolohr-200');
+    const t4 = lohr.jednostki[0].pozycje.find((p) => p.kod === 'T4');
+    expect(t4.max_dlugosc_mm).toEqual({ wartosc: 4600, zrodlo: 'z_zaladunkow', uwaga: '6x Model Y – praktyka dyspozytora' });
+    const kalibrowane = allLimits(data).filter(({ limit }) => limit.zrodlo === 'z_zaladunkow');
+    expect(kalibrowane.map(({ path }) => path)).toEqual(['.profile.0.jednostki.0.pozycje.3.max_dlugosc_mm']);
   });
 
   it('każda pozycja ma limity długości, wysokości i masy', () => {

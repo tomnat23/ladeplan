@@ -89,7 +89,7 @@ describe('wysokość całkowita = platforma + auto (+ box)', () => {
 describe('długość i wysięg wg kraju', () => {
   it('pozycja bez wysięgu: auto dłuższe niż pozycja → błąd', () => {
     expect(naPozycji(LOHR, 'T4', car({ dlugosc_mm: 4900 }))).toEqual([
-      { kod: 'length_position', params: expect.objectContaining({ dlugosc_mm: 4900, limit_mm: 4800, pozycja: 'T4' }) },
+      { kod: 'length_position', params: expect.objectContaining({ dlugosc_mm: 4900, limit_mm: 4600, pozycja: 'T4' }) },
     ]);
   });
 

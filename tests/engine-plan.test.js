@@ -40,21 +40,29 @@ const przydzielone = (wynik) => wynik.lawety.flatMap((l) => l.przydzial.map((x) 
 const nrNaLawecie = (l) => l.przydzial.map((x) => x.auto.nr).sort((a, b) => a - b);
 const jakoMapa = (l) => Object.fromEntries(l.przydzial.map((x) => [x.pozycja, x.auto]));
 
-describe('przypadek z researchu: 10 × Tesla Model Y na Eurolohr 200', () => {
+describe('10 × Tesla Model Y na Eurolohr 200 (kalibracja: 6 szt. – praktyka dyspozytora)', () => {
   const w = plan([z('tesla-model-y-juniper', { ilosc: 10 })], [LOHR]);
+  const nazwa = 'Tesla Model Y Juniper (lifting 2025)';
 
-  it('nie mieści się mimo wolnych pozycji', () => {
+  it('wchodzi 6, 4 nie wchodzą, mimo 4 wolnych pozycji', () => {
     expect(w.status).toBe('nie_miesci_sie');
-    expect(w.lawety[0].wolne_pozycje.length).toBeGreaterThan(0);
-    expect(w.nieprzydzielone.length).toBe(10 - przydzielone(w).length);
+    expect(przydzielone(w).map((a) => a.nr).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(w.lawety[0].wolne_pozycje).toEqual(['T1', 'T4', 'R1', 'R2']);
   });
 
-  it('powód: masa (ładowność jednostki), nie brak miejsca', () => {
-    expect(w.nieprzydzielone.length).toBeGreaterThan(0);
-    for (const n of w.nieprzydzielone) {
-      expect(n.powody.map((p) => p.kod)).toContain('unit_payload');
-      expect(n.powody.map((p) => p.kod)).not.toContain('no_free_position');
-    }
+  it('każde auto, które nie weszło, ma własny, konkretny powód (inna wolna pozycja)', () => {
+    expect(w.nieprzydzielone.map((n) => [n.auto.nr, n.powody])).toEqual([
+      [7, [{ kod: 'length_position', params: { nr: 7, nazwa, dlugosc_mm: 4796, limit_mm: 4600, pozycja: 'T4' } }]],
+      [8, [{ kod: 'unit_payload', params: { nr: 8, nazwa, jednostka: '@engine.unit.przyczepa', masa_kg: 10540, limit_kg: 9400, pozycja: 'R1' } }]],
+      [9, [{ kod: 'unit_payload', params: { nr: 9, nazwa, jednostka: '@engine.unit.przyczepa', masa_kg: 10540, limit_kg: 9400, pozycja: 'R2' } }]],
+      [
+        10,
+        [
+          { kod: 'height_total', params: { nr: 10, nazwa, wysokosc_mm: 4024, limit_mm: 4000, pozycja: 'T1' } },
+          { kod: 'mass_position', params: { nr: 10, nazwa, masa_kg: 2108, limit_kg: 2000, pozycja: 'T1' } },
+        ],
+      ],
+    ]);
   });
 
   it('przydział nie łamie żadnej reguły, etykieta „plan orientacyjny”', () => {
