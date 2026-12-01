@@ -39,3 +39,6 @@ docs/
 9. **Dane aut** pochodzą wyłącznie od producentów lub z cardata.wiki (licencja CC BY 4.0, z przypisaniem). Nie kopiuj danych z ADAC, Kaggle ani cudzych repozytoriów.
 10. **Zgłaszanie błędów:** gdy coś nie działa, opisz przyczynę i proponowaną poprawkę, zanim zmienisz kod.
 11. **Odpowiadaj mi po polsku.**
+12. Używaj skilli Superpowers: test-driven-development przy silniku i parserach
+(najpierw test, potem kod), systematic-debugging przy każdym błędzie,
+verification-before-completion przed każdym commitem.
