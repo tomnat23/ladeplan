@@ -1,11 +1,12 @@
 {
   "wersja": 1,
   "opis": "Słowniki importu zleceń (Excel/CSV) i wyszukiwarki modeli: synonimy nagłówków PL/DE/EN, aliasy marek i modeli, słowa tak/nie. Porównanie bez wielkości liter i bez znaków diakrytycznych.",
-  "pola": ["marka", "model", "postoj", "ilosc", "dlugosc", "szerokosc", "wysokosc", "masa", "relingi", "box", "niejezdne", "uwagi"],
+  "pola": ["marka", "model", "postoj", "trasa", "ilosc", "dlugosc", "szerokosc", "wysokosc", "masa", "relingi", "box", "niejezdne", "uwagi"],
   "naglowki": {
     "marka": ["marka", "producent", "hersteller", "marke", "fabrikat", "make", "brand", "manufacturer"],
     "model": ["model", "modell", "typ", "type", "fahrzeug", "fahrzeugtyp", "auto", "pojazd", "samochód", "vehicle", "car", "marka model", "marke modell", "make model"],
     "postoj": ["postój", "nr postoju", "numer postoju", "rozładunek", "miejsce rozładunku", "stop", "nr stop", "entladestelle", "abladestelle", "entladung", "entladeort", "unload", "unloading", "drop", "delivery stop"],
+    "trasa": ["trasa", "nr trasy", "numer trasy", "tour", "tour nr", "tournummer", "route", "route no", "trip"],
     "ilosc": ["ilość", "ilosc sztuk", "szt", "sztuk", "liczba", "anzahl", "menge", "stück", "stk", "qty", "quantity", "pcs", "count"],
     "dlugosc": ["długość", "dł", "länge", "lange", "length", "len"],
     "szerokosc": ["szerokość", "szer", "breite", "width"],

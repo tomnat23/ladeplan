@@ -54,6 +54,7 @@ function build() {
     return field(`car-${pole}`, `field.car.${pole}`, f.dims[pole], pole === 'masa' ? 'order.hint_mass' : 'order.hint_length');
   });
   f.postoj = input('order-stop', 'postoj', { inputmode: 'numeric' });
+  f.trasa = input('order-route', 'trasa', { inputmode: 'numeric', value: '1' });
   f.ilosc = input('order-qty', 'ilosc', { inputmode: 'numeric', value: '1' });
   f.flags = {};
   const flagFields = FLAGI.map((fl) => {
@@ -81,7 +82,13 @@ function build() {
     f.manualBox,
     el('p', { class: 'hint dims-note', id: 'dims-note', i18n: ['order.dims_note_db'] }),
     el('div', { class: 'dims-grid' }, dimFields),
-    el('div', { class: 'dims-grid' }, field('order-stop', 'field.car.postoj', f.postoj), field('order-qty', 'field.car.ilosc', f.ilosc)),
+    el(
+      'div',
+      { class: 'dims-grid' },
+      field('order-stop', 'field.car.postoj', f.postoj),
+      field('order-route', 'field.car.trasa', f.trasa, 'order.hint_route'),
+      field('order-qty', 'field.car.ilosc', f.ilosc),
+    ),
     el('fieldset', { class: 'flags' }, el('legend', { i18n: ['order.flags'] }), flagFields),
     f.summary,
     el('div', { class: 'actions' }, f.submit, f.cancel),
@@ -208,6 +215,7 @@ function rawFromForm() {
     marka: state.manual ? f.marka.value : '',
     model: state.manual ? f.model.value : f.search.value,
     postoj: f.postoj.value,
+    trasa: f.trasa.value,
     ilosc: f.ilosc.value,
   };
   WYMIARY.forEach(([pole]) => (raw[pole] = f.dims[pole].value));
@@ -219,6 +227,7 @@ const POLE_ID = {
   model: 'car-search',
   marka: 'car-marka',
   postoj: 'order-stop',
+  trasa: 'order-route',
   ilosc: 'order-qty',
   dlugosc: 'car-dlugosc',
   szerokosc: 'car-szerokosc',
@@ -286,6 +295,7 @@ function resetFields() {
   setManual(false);
   [f.search, f.marka, f.model, f.postoj, ...Object.values(f.dims)].forEach((i) => (i.value = ''));
   f.ilosc.value = '1';
+  f.trasa.value = '1';
   Object.values(f.flags).forEach((c) => (c.checked = false));
   renderSelected();
   showErrors([]);
@@ -324,6 +334,7 @@ export function editPozycja(poz) {
   }
   f.postoj.value = String(poz.postoj);
   f.ilosc.value = String(poz.ilosc);
+  f.trasa.value = String(poz.trasa ?? 1);
   FLAGI.forEach((fl) => (f.flags[fl].checked = Boolean(poz[fl])));
   bindText(f.submit, 'order.save_changes');
   f.cancel.hidden = false;

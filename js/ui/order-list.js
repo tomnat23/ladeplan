@@ -9,7 +9,7 @@ import { FLAGI } from '../import/order-rows.js';
 let root;
 let ctx;
 
-const KOLUMNY = ['model', 'dlugosc', 'szerokosc', 'wysokosc_ef', 'masa', 'ilosc', 'flagi', 'akcje'];
+const KOLUMNY = ['model', 'trasa', 'dlugosc', 'szerokosc', 'wysokosc_ef', 'masa', 'ilosc', 'flagi', 'akcje'];
 
 function row(p) {
   const hEf = wysokoscEfektywna(p, ctx.rules);
@@ -19,6 +19,7 @@ function row(p) {
     'tr',
     { 'data-poz': p.id },
     el('td', {}, el('span', { data: `${p.marka} ${p.model} ${p.generacja ?? ''}`.trim() }), ' ', dataBadge(p)),
+    el('td', { class: 'num', data: String(p.trasa ?? 1) }),
     el('td', { class: 'num', data: String(p.dlugosc_mm) }),
     el(
       'td',

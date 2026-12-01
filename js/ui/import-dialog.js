@@ -8,7 +8,7 @@ import { dodajPozycje } from '../order.js';
 import { loadOrderContext, msgItem } from './order-context.js';
 
 const JEDNOSTKI = { dlugosc: ['mm', 'cm', 'm'], szerokosc: ['mm', 'cm', 'm'], wysokosc: ['mm', 'cm', 'm'], masa: ['kg', 't'] };
-const POLA_PODGLADU = ['postoj', 'ilosc', 'dlugosc', 'szerokosc', 'wysokosc', 'masa', 'relingi', 'box', 'niejezdne'];
+const POLA_PODGLADU = ['postoj', 'trasa', 'ilosc', 'dlugosc', 'szerokosc', 'wysokosc', 'masa', 'relingi', 'box', 'niejezdne'];
 const MAX_NAGLOWEK = 15;
 
 let root;

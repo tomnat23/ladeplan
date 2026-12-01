@@ -169,3 +169,40 @@ describe('słowniki importu (data/import.json)', () => {
     expect(sl.flagi_nie.filter((w) => tak.has(w))).toEqual([]);
   });
 });
+
+describe('trasa (E5)', () => {
+  it('brak trasy → 1', () => {
+    expect(row({ model: 'VW Golf VIII', postoj: '1' }).pozycja.trasa).toBe(1);
+  });
+
+  it('„2” i „Trasa 3” → liczba', () => {
+    expect(row({ model: 'VW Golf VIII', postoj: '1', trasa: '2' }).pozycja.trasa).toBe(2);
+    expect(row({ model: 'VW Golf VIII', postoj: '1', trasa: 'Tour 3' }).pozycja.trasa).toBe(3);
+  });
+
+  it('błędna i poza zakresem → błąd przy polu trasa', () => {
+    const a = row({ model: 'VW Golf VIII', postoj: '1', trasa: 'abc' });
+    expect(a.status).toBe('blad');
+    expect(a.komunikaty.find((m) => m.kod === 'not_a_number').params.pole).toBe('@field.car.trasa');
+    const b = row({ model: 'VW Golf VIII', postoj: '1', trasa: '99' });
+    expect(kody(b)).toContain('out_of_range');
+  });
+
+  it('ten sam model i postój na różnych trasach to nie duplikat', () => {
+    const ev = evaluateRows(
+      [
+        { nr: 2, raw: { model: 'VW Golf VIII', postoj: '1', trasa: '1' } },
+        { nr: 3, raw: { model: 'VW Golf VIII', postoj: '1', trasa: '2' } },
+      ],
+      {},
+      ctx,
+    );
+    expect(ev.map((r) => r.status)).toEqual(['ok', 'ok']);
+  });
+
+  it('nagłówki Trasa / Tour / Route → pole trasa', () => {
+    expect(suggestMapping(['Model', 'Postój', 'Trasa'], ctx.slowniki).map((m) => m.pole)).toEqual(['model', 'postoj', 'trasa']);
+    expect(suggestMapping(['Modell', 'Entladestelle', 'Tour'], ctx.slowniki).map((m) => m.pole)).toEqual(['model', 'postoj', 'trasa']);
+    expect(suggestMapping(['Model', 'Stop', 'Route'], ctx.slowniki).map((m) => m.pole)).toEqual(['model', 'postoj', 'trasa']);
+  });
+});

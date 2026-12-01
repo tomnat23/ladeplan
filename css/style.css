@@ -410,3 +410,121 @@ button.link.danger { color: #b42318; }
 .row-status-decyzja::before { content: "?"; }
 .button.small { min-height: 32px; padding: 0.25rem 0.625rem; font-size: 0.8125rem; margin: 0 0.25rem 0.25rem 0; }
 .row-actions:has(.button.small) { white-space: normal; min-width: 11rem; }
+
+/* ---------- E5: wybór lawet, wynik, schemat, ustawienia ---------- */
+#order-trailers { margin-top: 1rem; }
+.pick-row { display: flex; gap: 0.75rem; align-items: flex-end; flex-wrap: wrap; }
+.pick-row .field { flex: 1 1 14rem; }
+.pick-row .field-qty { flex: 0 0 6rem; }
+.pick-row select, .settings select, .settings input[type="text"] { width: 100%; }
+.pick-row button.link { margin-bottom: 0.75rem; }
+
+/* Kolory postojów (tło auta + tekst) */
+:root {
+  --stop-1: #bfdbfe; --stop-2: #fde68a; --stop-3: #bbf7d0; --stop-4: #fbcfe8;
+  --stop-5: #ddd6fe; --stop-6: #fed7aa; --stop-7: #a5f3fc; --stop-8: #e7e5e4;
+}
+.stop-1 { --stop: var(--stop-1); } .stop-2 { --stop: var(--stop-2); } .stop-3 { --stop: var(--stop-3); } .stop-4 { --stop: var(--stop-4); }
+.stop-5 { --stop: var(--stop-5); } .stop-6 { --stop: var(--stop-6); } .stop-7 { --stop: var(--stop-7); } .stop-8 { --stop: var(--stop-8); }
+
+.result, .settings { padding: 2rem 0 3rem; }
+.result h1, .settings h1 { font-size: 1.5rem; margin: 0; }
+.result h2 { font-size: 1.1875rem; margin: 0 0 0.75rem; }
+.result h3 { font-size: 0.9375rem; margin: 0.75rem 0 0.25rem; }
+.result .card { margin-bottom: 1rem; }
+.result-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.result-head .actions { margin-top: 0; }
+.button.small { min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.875rem; }
+
+.result-banner { border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; border: 2px solid; }
+.result-banner p { margin: 0.25rem 0 0; }
+.banner-title { display: block; font-size: 2rem; line-height: 1.15; }
+.banner-miesci_sie { background: #e3f4ea; border-color: #12b76a; color: #05603a; }
+.banner-nie_miesci_sie { background: #fee4e2; border-color: #d92d20; color: #912018; }
+.banner-blad_danych { background: var(--c-warn-bg); border-color: #dc6803; color: var(--c-warn-ink); }
+.banner-label { font-weight: 600; }
+.banner-note { font-size: 0.875rem; }
+
+.alert { border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 1rem; border: 1px solid; }
+.alert p { margin: 0 0 0.25rem; }
+.alert .msgs { margin-bottom: 0.5rem; }
+.alert-bad { background: #fef3f2; border-color: #fda29b; color: #912018; }
+.alert-ok { background: #ecfdf3; border-color: #a6f4c5; color: #05603a; }
+.alert-warn { background: var(--c-warn-bg); border-color: #fec84b; color: var(--c-warn-ink); }
+.alert-info { background: #eff4ff; border-color: #b2ccff; color: #1d2939; }
+
+.msg-reason { color: #b42318; }
+.msg-warning { color: var(--c-warn-ink); }
+.msg-error { color: #b42318; }
+
+.unplaced { border-style: dashed; }
+.unplaced.drop-ready, .unplaced.drop-over { border-color: var(--c-primary); background: #f5f8ff; }
+.unplaced-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.unplaced-car { border-top: 1px solid var(--c-border); padding-top: 0.5rem; }
+.unplaced-car:first-child { border-top: 0; padding-top: 0; }
+button.car-chip {
+  display: inline-flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: baseline; text-align: left;
+  background: var(--stop, #eee); color: #101828; border: 1px solid rgba(0, 0, 0, 0.2); cursor: grab; min-height: 36px;
+}
+.chip-name { font-weight: 600; }
+.chip-meta { font-size: 0.8125rem; }
+.car-chip.selected { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; font-size: 0.875rem; margin: 0 0 1rem; }
+.legend-item { background: var(--stop); border-radius: 999px; padding: 0.125rem 0.625rem; color: #101828; }
+.badge-route { background: #e8eefc; color: #1e3a8a; font-size: 0.8125rem; vertical-align: middle; }
+
+.mass-bars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+@media (min-width: 640px) { .mass-bars { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.mass-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
+.mass-label { font-weight: 600; }
+.mass-value { font-variant-numeric: tabular-nums; }
+.bar { height: 12px; background: #eaecf0; border-radius: 999px; overflow: hidden; margin-top: 0.25rem; }
+.fill { height: 100%; background: #12b76a; border-radius: 999px; }
+.mass-bar.over .mass-value { color: #b42318; font-weight: 700; }
+.mass-bar.over .fill { background: #d92d20; }
+.mass-total { margin: 0.5rem 0 0.75rem; }
+
+/* Schemat SVG */
+.schema { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 720px) { .schema { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); align-items: end; } }
+.unit-figure { margin: 0; min-width: 0; }
+.unit-figure figcaption { font-size: 0.8125rem; font-weight: 600; color: var(--c-muted); }
+.schema-svg { display: block; width: 100%; height: auto; max-width: 560px; font-family: var(--font); user-select: none; }
+.schema-svg .deck { stroke: #475467; stroke-width: 4; stroke-linecap: round; }
+.schema-svg .wheel { fill: #344054; stroke: #98a2b3; stroke-width: 3; }
+.schema-svg .cab { fill: #d0d5dd; stroke: #667085; stroke-width: 2; }
+.schema-svg .cab-label { font-size: 14px; fill: #475467; }
+.slot-bg { fill: #f9fafb; stroke: #98a2b3; stroke-width: 1.5; }
+.slot-free .slot-bg { stroke-dasharray: 6 4; }
+.slot-free { cursor: pointer; }
+.slot-free:focus-visible .slot-bg, .slot.drop-over .slot-bg { stroke: var(--c-primary); stroke-width: 3; fill: #eff4ff; }
+.slot-code { font-size: 17px; font-weight: 700; fill: #667085; }
+.slot-free-label { font-size: 14px; fill: #98a2b3; }
+.slot-error .slot-bg { stroke: #d92d20; stroke-width: 3; }
+.car { cursor: grab; outline: none; }
+.car .car-body { fill: var(--stop, #eee); stroke: rgba(16, 24, 40, 0.45); stroke-width: 1.5; }
+.car-name { font-size: 16px; font-weight: 700; fill: #101828; }
+.car-label, .car-pos { font-size: 14px; fill: #344054; }
+.car-pos { font-weight: 700; }
+.car.selected .car-body, .car:focus-visible .car-body { stroke: var(--c-primary); stroke-width: 4; }
+.car.dragging { opacity: 0.4; }
+.slot-error .car .car-body { stroke: #d92d20; stroke-width: 3; }
+.drag-ghost {
+  position: fixed; left: 0; top: 0; width: 64px; height: 30px; border-radius: 6px; pointer-events: none; z-index: 50;
+  background: var(--stop, #ddd); border: 2px solid var(--c-primary); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.trailer-result.has-errors { border-color: #fda29b; }
+
+.settings .card { max-width: 36rem; }
+.settings input[type="text"] {
+  font: inherit; min-height: 38px; border: 1px solid var(--c-border); border-radius: 6px; padding: 0.25rem 0.5rem; background: var(--c-surface); color: var(--c-text);
+}
+.settings input[aria-invalid="true"] { border-color: #b42318; box-shadow: 0 0 0 1px #b42318; }
+
+@media (max-width: 480px) {
+  .banner-title { font-size: 1.625rem; }
+  .result .card { padding: 0.75rem; }
+  .trailer-result .schema { margin: 0 -0.5rem; }
+  .main-nav { flex-wrap: wrap; }
+}

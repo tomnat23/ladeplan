@@ -86,7 +86,7 @@ function nadmiar(powody) {
 // Dlaczego auto nie weszło: wolna pozycja z najmniejszą liczbą (potem najmniejszym przekroczeniem) naruszonych reguł.
 // Każde auto dostaje inną wolną pozycję (`uzyte`), więc powody są konkretne: auto 7 – długość T4, auto 8 – ładowność (R1)…
 // Gdy wolnych pozycji jest mniej niż aut, kolejne auta dostają „brak wolnej pozycji”.
-function powodyNieprzydzielenia(auto, lawetyTrasy, ctx, uzyte) {
+export function powodyNieprzydzielenia(auto, lawetyTrasy, ctx, uzyte) {
   const a = { nr: auto.nr, nazwa: auto.nazwa };
   if (lawetyTrasy.length === 0) return [{ kod: 'no_trailer_for_route', params: { ...a, trasa: auto.trasa } }];
   let najlepsze = null;

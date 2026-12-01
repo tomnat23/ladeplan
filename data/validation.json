@@ -26,7 +26,9 @@
   },
   "zlecenie": {
     "postoj": { "min": 1, "max": 14 },
-    "ilosc": { "min": 1, "max": 14 }
+    "ilosc": { "min": 1, "max": 14 },
+    "trasa": { "min": 1, "max": 14 },
+    "lawety_sztuk": { "min": 1, "max": 10 }
   },
   "przepisy": {
     "limit_wysokosci_mm": { "min": 3500, "max": 4500 },

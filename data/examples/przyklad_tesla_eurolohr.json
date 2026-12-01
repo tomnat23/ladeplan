@@ -1,0 +1,8 @@
+{
+  "wersja": 1,
+  "opis": "Fikcyjne zlecenie demonstracyjne: 10 × Tesla Model Y na jednej lawecie Lohr Eurolohr 200. Bez klientów, VIN-ów i tablic.",
+  "fikcyjne": true,
+  "kraj": "DE",
+  "lawety": [{ "profilId": "lohr-eurolohr-200", "ilosc": 1 }],
+  "auta": [{ "carId": "tesla-model-y-juniper", "postoj": 1, "trasa": 1, "ilosc": 10 }]
+}

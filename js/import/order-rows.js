@@ -46,7 +46,7 @@ export function unitsFromMapping(mapping) {
 
 const fieldRef = (pole) => `@field.car.${pole}`;
 
-// raw: { marka, model, postoj, ilosc, dlugosc, szerokosc, wysokosc, masa, relingi, box, niejezdne, uwagi }
+// raw: { marka, model, postoj, trasa, ilosc, dlugosc, szerokosc, wysokosc, masa, relingi, box, niejezdne, uwagi }
 // opts.units: jednostki z nagłówków; opts.wybor: undefined (rozpoznaj) | { carId } | 'reczne'
 // ctx: { index, cars, slowniki, zakresy, rules }
 export function evaluateRow(raw, opts, ctx) {
@@ -70,6 +70,8 @@ export function evaluateRow(raw, opts, ctx) {
   const postoj = parseInteger(raw.postoj, { range: zakresy.zlecenie.postoj, slowniki });
   if (postoj.error) add('blad', postoj.error, { ...postoj.params, pole: fieldRef('postoj') });
   else if (postoj.value === null) add('blad', 'stop_required', { pole: fieldRef('postoj') });
+  const trasa = parseInteger(raw.trasa, { range: zakresy.zlecenie.trasa, slowniki, fallback: 1 });
+  if (trasa.error) add('blad', trasa.error, { ...trasa.params, pole: fieldRef('trasa') });
   const ilosc = parseInteger(raw.ilosc, { range: zakresy.zlecenie.ilosc, slowniki, fallback: 1 });
   if (ilosc.error) add('blad', ilosc.error, { ...ilosc.params, pole: fieldRef('ilosc') });
 
@@ -153,6 +155,7 @@ export function evaluateRow(raw, opts, ctx) {
           generacja: car?.generacja ?? '',
           ...wymiary,
           postoj: postoj.value,
+          trasa: trasa.value,
           ilosc: ilosc.value,
           ...flagi,
           uwagi: cleanText(raw.uwagi),
@@ -170,6 +173,7 @@ export function duplicateKey(p) {
   return [
     p.carId ?? fold(`${p.marka} ${p.model}`),
     p.postoj,
+    p.trasa ?? 1,
     ...WYMIARY.map(([, key]) => p[key]),
     ...FLAGI.map((f) => p[f]),
   ].join('|');

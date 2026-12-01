@@ -2,7 +2,7 @@
 
 Webowa aplikacja dla dyspozytora: kontrola pojemności lawety (6–12 aut) w 10 sekund przy przyjmowaniu zlecenia. Języki: PL / DE / EN.
 
-Status: **E4 – silnik pojemności: reguły twarde, przydział aut do lawet i tras, LIFO, powody odmowy** (v0.4). Ekran wyniku – E5. Specyfikacja i plan etapów: [`docs/0_specyfikacja.md`](docs/0_specyfikacja.md).
+Status: **E5 – ekran wyniku: „Mieści się / Nie mieści się” z powodami, paski masy, schemat SVG lawety, ręczna korekta, ustawienia firmy, „Wczytaj przykład”** (v0.5). Lista załadunku dla kierowcy – E6. Specyfikacja i plan etapów: [`docs/0_specyfikacja.md`](docs/0_specyfikacja.md).
 
 ## Uruchomienie lokalne
 Strona używa modułów ES i `fetch`, więc potrzebuje serwera HTTP (nie działa z `file://`):

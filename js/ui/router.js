@@ -1,4 +1,4 @@
-// Prosty routing przez hash: #/ (start) i #/lawety (edytor profili lawet).
+// Prosty routing przez hash: #/ (start), #/zlecenie, #/wynik, #/lawety, #/ustawienia.
 const routes = new Map();
 
 export function addRoute(name, { onEnter } = {}) {

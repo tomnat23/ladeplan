@@ -59,6 +59,11 @@ export function usunPozycje(id) {
   write(data);
 }
 
+// Zastępuje całe zlecenie (np. „Wczytaj przykład”) – jedno zdarzenie orderchange.
+export function zastapZlecenie(lista) {
+  write({ wersja: 1, pozycje: lista.map((p) => ({ ...p, id: p.id ?? noweId() })) });
+}
+
 export function wyczyscZlecenie() {
   write({ wersja: 1, pozycje: [] });
 }
