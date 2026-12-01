@@ -6,7 +6,8 @@
     "margines_wysokosci_mm": 50,
     "ostrzezenie_szerokosc_mm": 1950,
     "ostrzezenie_masa_auta_kg": 4500,
-    "ostrzezenie_masa_auta_podstawa": "VDI 2700 Blatt 8.2"
+    "ostrzezenie_masa_auta_podstawa": "VDI 2700 Blatt 8.2",
+    "dodatek_box_dachowy_mm": 400
   },
   "kraje": {
     "DE": {

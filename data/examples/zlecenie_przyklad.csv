@@ -1,0 +1,15 @@
+Testauftrag – fiktive Daten
+
+Auftrag;Hersteller;Modell;Entladestelle;Anzahl;Höhe;Länge (mm);Gewicht;Dachbox;Dachreling;Nicht fahrbereit;Bemerkung
+ZL-TEST-001;Škoda;Octavia;1;1;;;;;;;
+ZL-TEST-002;VW;Tigaun;1;1;;;;;;;
+ZL-TEST-003;VW;Golf VIII;1;2;;;;;;;Abholung ab 14:00
+ZL-TEST-004;Skoda;Kodiaq;2;1;1,67;;;;;;
+ZL-TEST-005;Toyota;RAV4;2;1;169 cm;;;;;;
+ZL-TEST-006;Hyundai;Tucson;;1;;;;;;;
+ZL-TEST-007;Lada;Niva Legend;3;1;;;;;;;
+ZL-TEST-008;Renault;Clio;3;1;14510;;;;;;
+ZL-TEST-009;Škoda;Octavia;1;1;;;;;;;
+ZL-TEST-010;Tesla;Model Y;3;1;;;2,1 t;x;;;
+ZL-TEST-011;Ford;Kuga;2;1;;;;;;nein;
+ZL-TEST-012;Volkswagen;ID.4;3;1;;4 585;2.149 kg;;ja;;

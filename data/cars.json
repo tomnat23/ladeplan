@@ -175,8 +175,8 @@
       "szerokosc_mm": 1859,
       "szerokosc_lusterka_mm": null,
       "wysokosc_mm": 1658,
-      "masa_min_kg": 1587,
-      "masa_max_kg": 1909,
+      "masa_min_kg": 1598,
+      "masa_max_kg": 1890,
       "rozstaw_osi_mm": 2680,
       "przeswit_mm": null,
       "ev": false,
@@ -185,7 +185,7 @@
       "zrodlo": "https://www.volkswagen.de/de/modelle/tiguan.html/__ui/technische-daten.app",
       "zweryfikowane": true,
       "data_weryfikacji": "2026-11-29",
-      "uwagi": "Zgodne z tabelą zweryfikowaną w docs/1_dane_z_researchu.md (masa tam 1 598–1 890 kg; tu aktualny zakres VW)."
+      "uwagi": "Masa 1 598–1 890 kg wg danych VW z tabeli zweryfikowanej w docs/1_dane_z_researchu.md (poprawka 2026-12-01: wcześniejsze 1 587–1 909 kg nie miało potwierdzonego źródła; strona technische-daten VW renderuje dane przez JavaScript)."
     },
     {
       "id": "vw-passat-b9",

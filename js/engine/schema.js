@@ -258,6 +258,7 @@ export function validateRules(data, zakresy) {
     checkInt(errors, w, 'margines_wysokosci_mm', 'wspolne', z.margines_wysokosci_mm);
     checkInt(errors, w, 'ostrzezenie_szerokosc_mm', 'wspolne', z.ostrzezenie_szerokosc_mm);
     checkInt(errors, w, 'ostrzezenie_masa_auta_kg', 'wspolne', z.ostrzezenie_masa_auta_kg);
+    checkInt(errors, w, 'dodatek_box_dachowy_mm', 'wspolne', z.dodatek_box_dachowy_mm);
   }
   if (!isObj(data.kraje) || Object.keys(data.kraje).length === 0) {
     err(errors, 'kraje', 'required');

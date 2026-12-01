@@ -1,6 +1,7 @@
 // Edytor profilu lawety: podgląd i edycja limitów, zapis w localStorage, przywracanie wartości domyślnych.
 // Wszystkie napisy przez i18n (bindText); wartości z danych (kody pozycji, nazwy) mają atrybut data-data.
 import { t, bindText } from '../i18n.js';
+import { el } from './dom.js';
 import { loadData } from '../data-loader.js';
 import { getTrailerOverrides, saveTrailerOverride, removeTrailerOverride } from '../store.js';
 import { validateTrailerProfile, ZRODLA, REGULY_WYSOKICH, LIMITY_JEDNOSTKI } from '../engine/schema.js';
@@ -19,20 +20,6 @@ const state = {
 };
 
 let root;
-
-function el(tag, attrs = {}, ...children) {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k === 'class') e.className = v;
-    else if (k === 'i18n') bindText(e, v[0], v[1]);
-    else if (k === 'data') e.textContent = v, e.setAttribute('data-data', '');
-    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else e.setAttribute(k, v === true ? '' : v);
-  }
-  children.flat().forEach((c) => c && e.append(c));
-  return e;
-}
 
 const nazwaProfilu = (p) => (p.nazwa_klucz ? `@${p.nazwa_klucz}` : p.nazwa);
 

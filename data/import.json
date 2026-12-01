@@ -1,0 +1,53 @@
+{
+  "wersja": 1,
+  "opis": "Słowniki importu zleceń (Excel/CSV) i wyszukiwarki modeli: synonimy nagłówków PL/DE/EN, aliasy marek i modeli, słowa tak/nie. Porównanie bez wielkości liter i bez znaków diakrytycznych.",
+  "pola": ["marka", "model", "postoj", "ilosc", "dlugosc", "szerokosc", "wysokosc", "masa", "relingi", "box", "niejezdne", "uwagi"],
+  "naglowki": {
+    "marka": ["marka", "producent", "hersteller", "marke", "fabrikat", "make", "brand", "manufacturer"],
+    "model": ["model", "modell", "typ", "type", "fahrzeug", "fahrzeugtyp", "auto", "pojazd", "samochód", "vehicle", "car", "marka model", "marke modell", "make model"],
+    "postoj": ["postój", "nr postoju", "numer postoju", "rozładunek", "miejsce rozładunku", "stop", "nr stop", "entladestelle", "abladestelle", "entladung", "entladeort", "unload", "unloading", "drop", "delivery stop"],
+    "ilosc": ["ilość", "ilosc sztuk", "szt", "sztuk", "liczba", "anzahl", "menge", "stück", "stk", "qty", "quantity", "pcs", "count"],
+    "dlugosc": ["długość", "dł", "länge", "lange", "length", "len"],
+    "szerokosc": ["szerokość", "szer", "breite", "width"],
+    "wysokosc": ["wysokość", "wys", "höhe", "height"],
+    "masa": ["masa", "waga", "masa własna", "ciężar", "gewicht", "leergewicht", "masse", "weight", "kerb weight", "curb weight", "mass"],
+    "relingi": ["relingi", "reling", "dachreling", "dachrelinge", "roof rails", "rails"],
+    "box": ["box", "box dachowy", "bagażnik dachowy", "dachbox", "dachkoffer", "roof box", "roofbox"],
+    "niejezdne": ["niejezdne", "auto niejezdne", "niesprawne", "nicht fahrbereit", "nicht fahrbar", "defekt", "non runner", "non-runner", "not running", "inoperable"],
+    "uwagi": ["uwagi", "komentarz", "bemerkung", "bemerkungen", "hinweis", "notes", "note", "remarks", "comment"]
+  },
+  "marki_aliasy": {
+    "volkswagen": ["vw", "volkswagen"],
+    "škoda": ["skoda", "škoda"],
+    "mercedes-benz": ["mercedes", "mercedes-benz", "mercedes benz", "mb", "benz"],
+    "bmw": ["bmw"],
+    "seat": ["seat"],
+    "cupra": ["cupra"],
+    "toyota": ["toyota"],
+    "kia": ["kia"],
+    "hyundai": ["hyundai"],
+    "mg": ["mg", "mg motor"],
+    "dacia": ["dacia"],
+    "renault": ["renault"],
+    "tesla": ["tesla"],
+    "ford": ["ford"],
+    "fiat": ["fiat"],
+    "opel": ["opel", "vauxhall"]
+  },
+  "modele_aliasy": {
+    "bmw-5-g60": ["5er", "5 series", "serie 5", "seria 5", "5"],
+    "bmw-x1-u11": ["x1"],
+    "vw-golf-8": ["golf"],
+    "vw-up": ["up", "e-up"],
+    "mercedes-glc-x254": ["glc"],
+    "mercedes-eqs-suv-x296": ["eqs suv", "eqs"],
+    "toyota-c-hr-ii": ["chr", "c-hr"],
+    "fiat-500-hybrid": ["500", "500 hybrid"],
+    "ford-transit-custom-ii": ["transit custom"],
+    "tesla-model-y-juniper": ["model y"]
+  },
+  "slowa_pomijane": ["tsi", "tdi", "tfsi", "hdi", "dci", "crdi", "hybrid", "hybryda", "phev", "hev", "mhev", "ev", "elektro", "kombi", "combi", "variant", "touring", "estate", "sportback", "hatchback", "liftback", "sedan", "limuzyna", "limousine", "suv", "awd", "4x4", "4motion", "quattro", "xdrive", "automat", "dsg", "lift", "facelift", "nowy", "neu", "new", "gen", "generacja", "generation"],
+  "flagi_tak": ["tak", "t", "ja", "j", "yes", "y", "x", "1", "true", "prawda", "wahr", "✓", "✔", "+"],
+  "flagi_nie": ["nie", "n", "nein", "no", "0", "false", "fałsz", "falsch", "-", "–"],
+  "puste": ["-", "–", "—", "n/a", "na", "k.a.", "brak", "keine", "none", "?"]
+}

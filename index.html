@@ -14,6 +14,7 @@
       <a class="logo" href="#/" data-i18n="app.name"></a>
       <nav class="main-nav" data-i18n-attr="aria-label:nav.main_label">
         <a href="#/" data-nav="start" data-i18n="nav.home"></a>
+        <a href="#/zlecenie" data-nav="zlecenie" data-i18n="nav.order"></a>
         <a href="#/lawety" data-nav="lawety" data-i18n="nav.trailers"></a>
       </nav>
       <nav class="lang-switch" role="group" data-i18n-attr="aria-label:nav.lang_label">
@@ -48,9 +49,22 @@
           <p data-i18n="feature.ladeliste.text"></p>
         </article>
       </div>
-      <p class="cta"><a class="button" href="#/lawety" data-i18n="home.cta_trailers"></a></p>
+      <p class="cta">
+        <a class="button" href="#/zlecenie" data-i18n="home.cta_order"></a>
+        <a class="button secondary" href="#/lawety" data-i18n="home.cta_trailers"></a>
+      </p>
     </section>
     </div>
+
+    <section class="order" data-route="zlecenie" hidden aria-labelledby="order-title">
+      <h1 id="order-title" data-i18n="order.title"></h1>
+      <p class="intro" data-i18n="order.intro"></p>
+      <div class="order-columns">
+        <div class="card" id="order-form"></div>
+        <div class="card" id="order-import"></div>
+      </div>
+      <div class="card" id="order-list"></div>
+    </section>
 
     <section class="editor" data-route="lawety" hidden aria-labelledby="editor-title">
       <h1 id="editor-title" data-i18n="editor.title"></h1>

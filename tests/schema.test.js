@@ -180,3 +180,20 @@ describe('walidator aut', () => {
     expect(codes(validateCars({ auta: [auto({ szerokosc_lusterka_mm: 1800 })] }, zakresy))).toContain('mirrors_not_wider');
   });
 });
+
+describe('E3: dodatek boxu dachowego i zakresy zlecenia', () => {
+  it('rules.json bez dodatku boxu albo z wartością spoza zakresu jest odrzucany', () => {
+    const d = rules();
+    delete d.wspolne.dodatek_box_dachowy_mm;
+    expect(codes(validateRules(d, zakresy))).toContain('type_integer');
+    const e = rules();
+    e.wspolne.dodatek_box_dachowy_mm = 5000;
+    expect(codes(validateRules(e, zakresy))).toContain('out_of_range');
+  });
+
+  it('box dachowy = 400 mm, zakresy postoju i ilości są zdefiniowane', () => {
+    expect(rules().wspolne.dodatek_box_dachowy_mm).toBe(400);
+    expect(zakresy.zlecenie.postoj).toEqual({ min: 1, max: 14 });
+    expect(zakresy.zlecenie.ilosc).toEqual({ min: 1, max: 14 });
+  });
+});

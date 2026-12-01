@@ -1,15 +1,17 @@
 {
   "name": "ladeplan",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "LadePlan – kontrola pojemności lawety (PL/DE/EN)",
   "type": "module",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "serve": "python -m http.server 8000"
+    "serve": "python -m http.server 8000",
+    "example": "node scripts/make-example.mjs"
   },
   "devDependencies": {
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

@@ -89,4 +89,21 @@ describe('użycie kluczy w kodzie', () => {
     expect(s.ERROR_CODES.length).toBeGreaterThan(15);
     expect(need.filter((k) => !keys.has(k))).toEqual([]);
   });
+
+  it('klucze składane w imporcie i zleceniu (komunikaty, statusy, pola, jednostki) mają tłumaczenie', async () => {
+    const { MSG_CODES, FLAGI } = await import('../js/import/order-rows.js');
+    const { PARSE_ERRORS } = await import('../js/import/normalize.js');
+    const slowniki = readJson('data/import.json');
+    const need = [
+      ...MSG_CODES.map((c) => `import.msg.${c}`),
+      ...PARSE_ERRORS.map((c) => `import.msg.${c}`),
+      ...['ok', 'ostrzezenie', 'blad', 'decyzja', 'pominiety'].map((s) => `import.status.${s}`),
+      ...slowniki.pola.map((p) => `field.car.${p}`),
+      ...FLAGI.flatMap((f) => [`order.flag_${f}`, `order.flag_short_${f}`]),
+      ...['model', 'dlugosc', 'szerokosc', 'wysokosc_ef', 'masa', 'ilosc', 'flagi', 'akcje'].map((k) => `order.col.${k}`),
+      ...['column', 'samples', 'field', 'unit', 'status', 'row', 'actions'].map((k) => `import.col.${k}`),
+      ...['mm', 'cm', 'm', 'kg', 't'].map((u) => `unit.${u}`),
+    ];
+    expect(need.filter((k) => !keys.has(k))).toEqual([]);
+  });
 });
