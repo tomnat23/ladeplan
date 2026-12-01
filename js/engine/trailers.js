@@ -12,11 +12,30 @@ export function deepEqual(a, b) {
 
 // Zwraca listę profili: zmieniony (i poprawny) profil zastępuje domyślny.
 // Zmiany niezgodne ze schematem (np. po aktualizacji danych) są pomijane i zgłaszane w `odrzucone`.
+// Pola pozycji dodane w E4. Zmiany zapisane wcześniej ich nie mają – bierzemy je z profilu domyślnego (po kodzie pozycji).
+const POLA_POZYCJI_E4 = ['wysokosc_pokladu_mm', 'wysieg'];
+
+export function uzupelnijNowePola(ov, def) {
+  const domyslne = new Map(def.jednostki.flatMap((j) => j.pozycje.map((p) => [p.kod, p])));
+  const kopia = structuredClone(ov);
+  for (const j of kopia.jednostki ?? []) {
+    for (const p of j.pozycje ?? []) {
+      const d = domyslne.get(p?.kod);
+      if (!d) continue;
+      for (const pole of POLA_POZYCJI_E4) {
+        if (p[pole] === undefined && d[pole] !== undefined) p[pole] = structuredClone(d[pole]);
+      }
+    }
+  }
+  return kopia;
+}
+
 export function mergeTrailerProfiles(defaults, overrides, zakresy) {
   const odrzucone = [];
   const profile = defaults.profile.map((def) => {
-    const ov = overrides?.[def.id];
-    if (!ov) return { profil: def, zmieniony: false };
+    const zapisany = overrides?.[def.id];
+    if (!zapisany) return { profil: def, zmieniony: false };
+    const ov = uzupelnijNowePola(zapisany, def);
     const errors = validateTrailerProfile(ov, zakresy);
     if (errors.length || ov.id !== def.id) {
       odrzucone.push(def.id);

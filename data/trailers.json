@@ -10,7 +10,7 @@
       "rodzaj_zestawu": "z_przyczepa",
       "pojemnosc_aut": 10,
       "regula_wysokich": "wysokie_na_gore",
-      "uwagi": "Górne pozycje ogranicza tylko linia 4,00 m, dlatego wysokie auta idą na górę. Ładowność przyczepy przyjęta ostrożnie: DMC 19 000 kg − masa własna 9 600 kg = 9 400 kg (research podaje ok. 9 800 kg). Geometria pozycji: szacunek do kalibracji.",
+      "uwagi": "Górne pozycje ogranicza tylko linia 4,00 m, dlatego wysokie auta idą na górę. Ładowność przyczepy przyjęta ostrożnie: DMC 19 000 kg − masa własna 9 600 kg = 9 400 kg (research podaje ok. 9 800 kg). Geometria pozycji: szacunek do kalibracji. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych. Poprawka E4: dolne pozycje T3, R4–R6 – 1 700 mm (platformy hydrauliczne, realnie ogranicza suma pary 3 400 mm), T4 – długość 4 800 mm.",
       "jednostki": [
         {
           "typ": "ciezarowka",
@@ -34,12 +34,17 @@
             {
               "kod": "T1",
               "poziom": "nad_kabina",
+              "wysieg": "przod",
               "max_dlugosc_mm": {
                 "wartosc": 4300,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2400,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -58,7 +63,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1900,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2100,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -80,7 +89,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -98,11 +111,15 @@
               "kod": "T4",
               "poziom": "dol",
               "max_dlugosc_mm": {
-                "wartosc": 4600,
+                "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
                 "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -142,7 +159,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1950,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2050,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -164,7 +185,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1950,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2050,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -181,12 +206,17 @@
             {
               "kod": "R3",
               "poziom": "gora",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1950,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2050,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -208,7 +238,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -230,7 +264,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -247,12 +285,17 @@
             {
               "kod": "R6",
               "poziom": "dol",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 1700,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -278,7 +321,7 @@
       "rodzaj_zestawu": "z_przyczepa",
       "pojemnosc_aut": 12,
       "regula_wysokich": "ciezkie_na_dol",
-      "uwagi": "11 dużych / 12 małych aut. 3 000 kg na platformę (dane producenta, oznaczone jako szacunek do kalibracji). Zabudowa 3,7 t, przyczepa 10,8 t. Reguła „ciężkie na dół” przyjęta roboczo. Przy pełnym załadunku ograniczeniem może być DMC zestawu 40 t.",
+      "uwagi": "11 dużych / 12 małych aut. 3 000 kg na platformę (dane producenta, oznaczone jako szacunek do kalibracji). Zabudowa 3,7 t, przyczepa 10,8 t. Reguła „ciężkie na dół” przyjęta roboczo. Przy pełnym załadunku ograniczeniem może być DMC zestawu 40 t. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych.",
       "jednostki": [
         {
           "typ": "ciezarowka",
@@ -302,12 +345,17 @@
             {
               "kod": "T1",
               "poziom": "nad_kabina",
+              "wysieg": "przod",
               "max_dlugosc_mm": {
                 "wartosc": 4500,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1550,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2450,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -326,7 +374,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -348,7 +400,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -373,6 +429,10 @@
                 "wartosc": 1750,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 3000,
                 "zrodlo": "szacunek"
@@ -393,6 +453,10 @@
               },
               "max_wysokosc_mm": {
                 "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -435,7 +499,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -457,7 +525,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -479,7 +551,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -496,12 +572,17 @@
             {
               "kod": "R4",
               "poziom": "gora",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4200,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2400,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -521,6 +602,10 @@
               },
               "max_wysokosc_mm": {
                 "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -545,6 +630,10 @@
                 "wartosc": 1750,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 3000,
                 "zrodlo": "szacunek"
@@ -559,12 +648,17 @@
             {
               "kod": "R7",
               "poziom": "dol",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4700,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
                 "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -590,7 +684,7 @@
       "rodzaj_zestawu": "z_przyczepa",
       "pojemnosc_aut": 9,
       "regula_wysokich": "wysokie_na_gore",
-      "uwagi": "Wysokość wjazdu: M1 2 050 mm, M4 i M5 1 900 mm, przyczepa 2 240 mm. Przejazd ciężarówki: 2 405 mm (góra), 2 325 mm (dół); przyczepa: 2 000 mm między kołami. Zabudowa 4 450–5 350 kg (przyjęto górną wartość), przyczepa 6 850–7 750 kg (przyjęto górną wartość). Pozostała geometria: szacunek.",
+      "uwagi": "Wysokość wjazdu: M1 2 050 mm, M4 i M5 1 900 mm, przyczepa 2 240 mm. Przejazd ciężarówki: 2 405 mm (góra), 2 325 mm (dół); przyczepa: 2 000 mm między kołami. Zabudowa 4 450–5 350 kg (przyjęto górną wartość), przyczepa 6 850–7 750 kg (przyjęto górną wartość). Pozostała geometria: szacunek. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych. M1: maks. wysokość auta zostaje 2 050 mm (wysokość wjazdu).",
       "jednostki": [
         {
           "typ": "ciezarowka",
@@ -614,12 +708,17 @@
             {
               "kod": "M1",
               "poziom": "nad_kabina",
+              "wysieg": "przod",
               "max_dlugosc_mm": {
                 "wartosc": 4500,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
                 "wartosc": 2050,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1950,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -642,7 +741,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1700,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2300,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -668,7 +771,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1700,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2300,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -697,6 +804,10 @@
                 "wartosc": 1900,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 2800,
                 "zrodlo": "szacunek"
@@ -717,6 +828,10 @@
               },
               "max_wysokosc_mm": {
                 "wartosc": 1900,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 1000,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -759,7 +874,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2400,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -776,12 +895,17 @@
             {
               "kod": "A2",
               "poziom": "gora",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1600,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2400,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -806,6 +930,10 @@
                 "wartosc": 2240,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 2800,
                 "zrodlo": "szacunek"
@@ -820,12 +948,17 @@
             {
               "kod": "A4",
               "poziom": "dol",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
                 "wartosc": 2240,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 700,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -852,7 +985,7 @@
       "rodzaj_zestawu": "ciagnik_naczepa",
       "pojemnosc_aut": 8,
       "regula_wysokich": "ciezkie_na_dol",
-      "uwagi": "Ciągnik nie wiezie aut. Naczepa ok. 10,8 t masy własnej. Profil ogólny – przed użyciem dopasuj do konkretnej naczepy.",
+      "uwagi": "Ciągnik nie wiezie aut. Naczepa ok. 10,8 t masy własnej. Profil ogólny – przed użyciem dopasuj do konkretnej naczepy. Wysokość platform (E4, szacunek): górna platforma = 4 000 mm − dawny limit wysokości pozycji, a auto na górze ogranicza linia wysokości (maks. 2 400 mm); dolne platformy ok. 0,7–1,0 m. Wysięg dozwolony tylko na pozycjach skrajnych.",
       "masa_ciagnika_kg": {
         "wartosc": 7500,
         "zrodlo": "szacunek"
@@ -885,7 +1018,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -907,7 +1044,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -929,7 +1070,11 @@
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -946,12 +1091,17 @@
             {
               "kod": "N4",
               "poziom": "gora",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
-                "wartosc": 1650,
+                "wartosc": 2400,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 2350,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -976,6 +1126,10 @@
                 "wartosc": 1750,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 800,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 3000,
                 "zrodlo": "szacunek"
@@ -996,6 +1150,10 @@
               },
               "max_wysokosc_mm": {
                 "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 800,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {
@@ -1020,6 +1178,10 @@
                 "wartosc": 1750,
                 "zrodlo": "szacunek"
               },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 800,
+                "zrodlo": "szacunek"
+              },
               "max_masa_kg": {
                 "wartosc": 3000,
                 "zrodlo": "szacunek"
@@ -1034,12 +1196,17 @@
             {
               "kod": "N8",
               "poziom": "dol",
+              "wysieg": "tyl",
               "max_dlugosc_mm": {
                 "wartosc": 4800,
                 "zrodlo": "szacunek"
               },
               "max_wysokosc_mm": {
                 "wartosc": 1750,
+                "zrodlo": "szacunek"
+              },
+              "wysokosc_pokladu_mm": {
+                "wartosc": 800,
                 "zrodlo": "szacunek"
               },
               "max_masa_kg": {

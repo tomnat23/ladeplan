@@ -22,7 +22,7 @@ Status: start budowy 29.11.2026 · Budowa w Claude Code (VS Code), tak jak Proje
 ## 3. Twarde reguły silnika
 | Reguła | Wartość domyślna | Gdzie trzymać |
 |---|---|---|
-| Wysokość całkowita | 4,00 m (bez tolerancji, § 32 StVZO) i margines bezpieczeństwa 5 cm | rules.json |
+| Wysokość całkowita (platforma + auto + box) | planowanie do **limitu firmowego** (`limit_firmowy_mm`, domyślnie 4,00 m, edytowalny, bez dodatkowego marginesu); powyżej **limitu prawnego** (`limit_prawny_mm`: 4,00 m, DE § 32 StVZO bez tolerancji) – ostrzeżenie, nie błąd | rules.json; wysokość platformy: trailers.json → pozycja |
 | Długość zestawu z przyczepą | 18,75 m; z ładunkiem 20,75 m | rules.json (profil kraju) |
 | Ciągnik z naczepą | 16,50 m | rules.json |
 | Wysięg ładunku | DE: 0,5 m z przodu / 1,5 m z tyłu; PL: 0,5 m / 2 m | rules.json (profil kraju) |
@@ -93,7 +93,7 @@ Commity w formacie conventional commits (`feat:`, `fix:`, `test:`, `docs:`), po 
 | Ryzyko | Co robimy |
 |---|---|
 | Brak oficjalnych wymiarów stanowisk | profile edytowalne, pole `zrodlo`, kalibracja na prawdziwych lawetach (pilotaż) |
-| Fałszywe „zmieści się” (szkoda, mandat) | margines 5 cm, etykieta „plan orientacyjny”, kierowca zatwierdza |
+| Fałszywe „zmieści się” (szkoda, mandat) | domyślny limit firmowy = limit prawny, ostrzeżenie przy przekroczeniu limitu prawnego, etykieta „plan orientacyjny”, kierowca zatwierdza |
 | Błędne wymiary aut (warianty, relingi) | zakresy min/max, nadpisywanie przez firmę |
 | Błędy ekstrakcji LLM | człowiek zawsze zatwierdza, ocena pewności dla każdego pola |
 | RODO / dane klientów w demo | wyłącznie fikcyjne dane w repozytorium i demo |

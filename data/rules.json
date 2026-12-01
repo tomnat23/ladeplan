@@ -3,17 +3,20 @@
   "zrodlo": "docs/1_dane_z_researchu.md (stan 29.11.2026)",
   "uwagi": "Dyrektywa 96/53/WE jest w trakcie rewizji – wartości wymagają okresowej kontroli.",
   "wspolne": {
-    "margines_wysokosci_mm": 50,
+    "limit_firmowy_mm": 4000,
+    "limit_firmowy_opis": "Wysokość, do której planuje firma (edytowalna). Powyżej limitu prawnego wynik dostaje ostrzeżenie, nie błąd.",
     "ostrzezenie_szerokosc_mm": 1950,
     "ostrzezenie_masa_auta_kg": 4500,
     "ostrzezenie_masa_auta_podstawa": "VDI 2700 Blatt 8.2",
-    "dodatek_box_dachowy_mm": 400
+    "dodatek_box_dachowy_mm": 400,
+    "prog_wysokiego_auta_mm": 1600,
+    "prog_ciezkiego_auta_kg": 2000
   },
   "kraje": {
     "DE": {
       "nazwa_klucz": "country.DE",
-      "max_wysokosc_mm": 4000,
-      "max_wysokosc_podstawa": "§ 32 StVZO, bez tolerancji",
+      "limit_prawny_mm": 4000,
+      "limit_prawny_podstawa": "§ 32 StVZO",
       "max_dlugosc_z_przyczepa_mm": 18750,
       "max_dlugosc_ciagnik_naczepa_mm": 16500,
       "max_dlugosc_z_ladunkiem_mm": 20750,
@@ -26,7 +29,8 @@
     },
     "PL": {
       "nazwa_klucz": "country.PL",
-      "max_wysokosc_mm": 4000,
+      "limit_prawny_mm": 4000,
+      "limit_prawny_podstawa": "Dyrektywa 96/53/WE",
       "max_dlugosc_z_przyczepa_mm": 18750,
       "max_dlugosc_ciagnik_naczepa_mm": 16500,
       "max_dlugosc_z_ladunkiem_mm": 20750,
@@ -37,7 +41,8 @@
     },
     "NL": {
       "nazwa_klucz": "country.NL",
-      "max_wysokosc_mm": 4000,
+      "limit_prawny_mm": 4000,
+      "limit_prawny_podstawa": "Dyrektywa 96/53/WE",
       "max_dlugosc_z_przyczepa_mm": 18750,
       "max_dlugosc_ciagnik_naczepa_mm": 16500,
       "max_dlugosc_z_ladunkiem_mm": 20750,
@@ -48,7 +53,8 @@
     },
     "CZ": {
       "nazwa_klucz": "country.CZ",
-      "max_wysokosc_mm": 4000,
+      "limit_prawny_mm": 4000,
+      "limit_prawny_podstawa": "Dyrektywa 96/53/WE",
       "wysokosc_alternatywna_mm": 4200,
       "wysokosc_alternatywna_aktywna": false,
       "wysokosc_alternatywna_zweryfikowana": false,
@@ -62,7 +68,8 @@
     },
     "FR": {
       "nazwa_klucz": "country.FR",
-      "max_wysokosc_mm": 4000,
+      "limit_prawny_mm": 4000,
+      "limit_prawny_podstawa": "Dyrektywa 96/53/WE",
       "max_dlugosc_z_przyczepa_mm": 18750,
       "max_dlugosc_ciagnik_naczepa_mm": 16500,
       "max_dlugosc_z_ladunkiem_mm": 20350,

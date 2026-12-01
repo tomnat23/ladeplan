@@ -2,7 +2,7 @@
 
 Webowa aplikacja dla dyspozytora: kontrola pojemności lawety (6–12 aut) w 10 sekund przy przyjmowaniu zlecenia. Języki: PL / DE / EN.
 
-Status: **E3 – wprowadzanie aut: formularz, wyszukiwarka modeli, import Excel/CSV** (v0.3). Specyfikacja i plan etapów: [`docs/0_specyfikacja.md`](docs/0_specyfikacja.md).
+Status: **E4 – silnik pojemności: reguły twarde, przydział aut do lawet i tras, LIFO, powody odmowy** (v0.4). Ekran wyniku – E5. Specyfikacja i plan etapów: [`docs/0_specyfikacja.md`](docs/0_specyfikacja.md).
 
 ## Uruchomienie lokalne
 Strona używa modułów ES i `fetch`, więc potrzebuje serwera HTTP (nie działa z `file://`):
@@ -20,9 +20,15 @@ npm test
 ```
 Vitest sprawdza dane (`data/*.json`), walidator i pliki językowe. Scenariusze testów interfejsu (Playwright MCP): `tests/e2e/`.
 
+## Silnik pojemności (`js/engine/`, bez DOM)
+- `plan.js` – `planujZaladunek({ auta, lawety, kraj, opcje }, { rules, zakresy })`: zlecenie (pozycje z E3, opcjonalne pole `trasa`) + wybrane profile lawet + profil kraju → przydział aut do pozycji, status `miesci_sie` / `nie_miesci_sie` / `blad_danych`, lista aut, które nie weszły, z powodami. Każdy wynik ma etykietę `plan_orientacyjny`.
+- `checks.js` – reguły twarde: wysokość całkowita (platforma + auto + box) do limitu firmowego, ostrzeżenie powyżej limitu prawnego, limity pozycji, wysięg i długość z ładunkiem wg kraju, ładowność ciężarówki i przyczepy osobno, DMC zestawu, suma wysokości pary góra–dół, przejazd, kolejność rozładunku. `sprawdzPrzydzial()` sprawdza też przydział ułożony ręcznie.
+- `planner.js` – heurystyka: trasy → lawety (całe postoje, dzielone tylko w razie potrzeby) → przeszukiwanie z nawrotami (postoje rosnąco, najpierw auta najbardziej ograniczone, reguła wysokich aut z profilu).
+- `format.js` – teksty powodów i ostrzeżeń w PL/DE/EN (klucze `engine.*`), liczby w metrach i kilogramach wg języka.
+
 ## Dane
 - `data/trailers.json` – 4 profile lawet. Każdy limit ma postać `{ "wartosc": …, "zrodlo": "szacunek" | "z_zaladunkow" | "zmierzone" }`. Wszystkie limity startowe to szacunki – producenci nie publikują geometrii stanowisk.
-- `data/rules.json` – przepisy krajowe DE, PL, NL, CZ, FR.
+- `data/rules.json` – przepisy krajowe DE, PL, NL, CZ, FR (limit prawny wysokości z podstawą prawną) i zasady wspólne (limit firmowy wysokości, box dachowy, progi ostrzeżeń i reguły wysokich aut).
 - `data/cars.json` – wymiary i masy aut. Pole `zweryfikowane` mówi, czy wartości sprawdzono w dokumencie producenta.
 - `data/validation.json` – realne zakresy wartości do walidacji.
 - `data/import.json` – słowniki importu: synonimy nagłówków PL/DE/EN, aliasy marek i modeli, słowa tak/nie.

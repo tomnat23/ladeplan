@@ -15,8 +15,23 @@ describe('data/rules.json', () => {
     expect(Object.keys(data.kraje).sort()).toEqual(['CZ', 'DE', 'FR', 'NL', 'PL']);
   });
 
-  it('wysokość całkowita 4,00 m we wszystkich krajach', () => {
-    for (const [kod, k] of Object.entries(data.kraje)) expect(k.max_wysokosc_mm, kod).toBe(4000);
+  it('limit prawny wysokości 4,00 m we wszystkich krajach, z podstawą prawną', () => {
+    for (const [kod, k] of Object.entries(data.kraje)) {
+      expect(k.limit_prawny_mm, kod).toBe(4000);
+      expect(k.limit_prawny_podstawa, kod).toBeTruthy();
+      expect(k.max_wysokosc_mm, kod).toBeUndefined();
+    }
+    expect(data.kraje.DE.limit_prawny_podstawa).toBe('§ 32 StVZO');
+  });
+
+  it('limit firmowy domyślnie 4 000 mm, bez osobnego marginesu', () => {
+    expect(data.wspolne.limit_firmowy_mm).toBe(4000);
+    expect(data.wspolne.margines_wysokosci_mm).toBeUndefined();
+  });
+
+  it('progi reguły wysokich aut: 1 600 mm i 2 000 kg', () => {
+    expect(data.wspolne.prog_wysokiego_auta_mm).toBe(1600);
+    expect(data.wspolne.prog_ciezkiego_auta_kg).toBe(2000);
   });
 
   it('CZ 4,20 m jest wyłączone i niezweryfikowane', () => {
@@ -45,8 +60,7 @@ describe('data/rules.json', () => {
     expect(FR.uwagi).toMatch(/20,35/);
   });
 
-  it('zasady wspólne: margines 50 mm, ostrzeżenie szerokości 1 950 mm, masy 4 500 kg', () => {
-    expect(data.wspolne.margines_wysokosci_mm).toBe(50);
+  it('zasady wspólne: ostrzeżenie szerokości 1 950 mm, masy 4 500 kg', () => {
     expect(data.wspolne.ostrzezenie_szerokosc_mm).toBe(1950);
     expect(data.wspolne.ostrzezenie_masa_auta_kg).toBe(4500);
   });

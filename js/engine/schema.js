@@ -9,6 +9,7 @@ export const POZIOMY = ['nad_kabina', 'gora', 'dol'];
 export const TYPY_JEDNOSTEK = ['ciezarowka', 'przyczepa', 'naczepa'];
 export const REGULY_WYSOKICH = ['wysokie_na_gore', 'ciezkie_na_dol'];
 export const RODZAJE_ZESTAWU = ['z_przyczepa', 'ciagnik_naczepa'];
+export const WYSIEGI = ['przod', 'tyl'];
 export const NADWOZIA = ['hatchback', 'sedan', 'liftback', 'kombi', 'suv', 'van', 'minivan', 'coupe', 'kabriolet'];
 
 export const LIMITY_JEDNOSTKI = [
@@ -21,6 +22,7 @@ export const LIMITY_POZYCJI = [
   ['max_dlugosc_mm', 'pozycja_max_dlugosc_mm'],
   ['max_wysokosc_mm', 'pozycja_max_wysokosc_mm'],
   ['max_masa_kg', 'pozycja_max_masa_kg'],
+  ['wysokosc_pokladu_mm', 'pozycja_wysokosc_pokladu_mm'],
 ];
 
 const join = (...parts) => parts.filter((p) => p !== '' && p !== undefined).join('.');
@@ -152,6 +154,7 @@ export function validateTrailerProfile(profile, zakresy, base = '') {
       LIMITY_POZYCJI.forEach(([key, rangeKey]) => checkLimit(errors, p, key, pb, z[rangeKey]));
       checkLimit(errors, p, 'szerokosc_przejazdu_mm', pb, z.szerokosc_przejazdu_mm, { optional: true });
       checkInt(errors, p, 'kolejnosc_rozladunku', pb, z.kolejnosc_rozladunku);
+      if (p.wysieg !== undefined && p.wysieg !== null) checkEnum(errors, p, 'wysieg', WYSIEGI, pb);
 
       if (isNonEmptyStr(p.kod)) {
         if (kody.has(p.kod)) err(errors, join(pb, 'kod'), 'duplicate', { value: p.kod });
@@ -255,7 +258,9 @@ export function validateRules(data, zakresy) {
   const w = data.wspolne;
   if (!isObj(w)) err(errors, 'wspolne', 'required');
   else {
-    checkInt(errors, w, 'margines_wysokosci_mm', 'wspolne', z.margines_wysokosci_mm);
+    checkInt(errors, w, 'limit_firmowy_mm', 'wspolne', z.limit_wysokosci_mm);
+    checkInt(errors, w, 'prog_wysokiego_auta_mm', 'wspolne', z.prog_wysokiego_auta_mm);
+    checkInt(errors, w, 'prog_ciezkiego_auta_kg', 'wspolne', z.prog_ciezkiego_auta_kg);
     checkInt(errors, w, 'ostrzezenie_szerokosc_mm', 'wspolne', z.ostrzezenie_szerokosc_mm);
     checkInt(errors, w, 'ostrzezenie_masa_auta_kg', 'wspolne', z.ostrzezenie_masa_auta_kg);
     checkInt(errors, w, 'dodatek_box_dachowy_mm', 'wspolne', z.dodatek_box_dachowy_mm);
@@ -272,7 +277,8 @@ export function validateRules(data, zakresy) {
       continue;
     }
     checkString(errors, k, 'nazwa_klucz', b);
-    checkInt(errors, k, 'max_wysokosc_mm', b, z.max_wysokosc_mm);
+    checkInt(errors, k, 'limit_prawny_mm', b, z.limit_wysokosci_mm);
+    checkString(errors, k, 'limit_prawny_podstawa', b);
     ['max_dlugosc_z_przyczepa_mm', 'max_dlugosc_ciagnik_naczepa_mm', 'max_dlugosc_z_ladunkiem_mm'].forEach((key) =>
       checkInt(errors, k, key, b, z.max_dlugosc_mm),
     );
@@ -285,7 +291,7 @@ export function validateRules(data, zakresy) {
       checkInt(errors, k, 'krotka_trasa_max_km', b, z.krotka_trasa_km);
     }
     if (k.wysokosc_alternatywna_mm !== undefined) {
-      checkInt(errors, k, 'wysokosc_alternatywna_mm', b, z.max_wysokosc_mm);
+      checkInt(errors, k, 'wysokosc_alternatywna_mm', b, z.limit_wysokosci_mm);
       ['wysokosc_alternatywna_aktywna', 'wysokosc_alternatywna_zweryfikowana'].forEach((key) => {
         if (typeof k[key] !== 'boolean') err(errors, join(b, key), 'type_boolean');
       });

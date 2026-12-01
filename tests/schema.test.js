@@ -112,6 +112,21 @@ describe('walidator profili lawet', () => {
     expect(codes(validateTrailers(d, zakresy))).toContain('duplicate');
   });
 
+  it('wysokość platformy jest limitem ze źródłem i w zakresie', () => {
+    const d = trailers();
+    delete d.profile[0].jednostki[0].pozycje[0].wysokosc_pokladu_mm;
+    d.profile[0].jednostki[1].pozycje[0].wysokosc_pokladu_mm.wartosc = 3900;
+    const e = validateTrailerProfile(d.profile[0], zakresy);
+    expect(e.find((x) => x.path === 'jednostki.0.pozycje.0.wysokosc_pokladu_mm')?.code).toBe('required');
+    expect(e.find((x) => x.path === 'jednostki.1.pozycje.0.wysokosc_pokladu_mm.wartosc')?.code).toBe('out_of_range');
+  });
+
+  it('wysięg przyjmuje tylko „przod” albo „tyl”', () => {
+    const d = trailers();
+    d.profile[0].jednostki[0].pozycje[0].wysieg = 'bok';
+    expect(codes(validateTrailerProfile(d.profile[0], zakresy))).toContain('enum_invalid');
+  });
+
   it('ciągnik + naczepa bez masy ciągnika jest błędem', () => {
     const d = trailers();
     delete d.profile[3].masa_ciagnika_kg;
@@ -122,11 +137,26 @@ describe('walidator profili lawet', () => {
 describe('walidator przepisów', () => {
   it('odrzuca brak wysokości i wysokość spoza zakresu', () => {
     const d = rules();
-    delete d.kraje.PL.max_wysokosc_mm;
-    d.kraje.DE.max_wysokosc_mm = 6000;
+    delete d.kraje.PL.limit_prawny_mm;
+    d.kraje.DE.limit_prawny_mm = 6000;
     const c = codes(validateRules(d, zakresy));
     expect(c).toContain('type_integer');
     expect(c).toContain('out_of_range');
+  });
+
+  it('limit firmowy i progi reguły wysokich są wymagane i w zakresie', () => {
+    const d = rules();
+    d.wspolne.limit_firmowy_mm = 5200;
+    delete d.wspolne.prog_wysokiego_auta_mm;
+    const e = validateRules(d, zakresy);
+    expect(e.find((x) => x.path === 'wspolne.limit_firmowy_mm')?.code).toBe('out_of_range');
+    expect(e.find((x) => x.path === 'wspolne.prog_wysokiego_auta_mm')?.code).toBe('type_integer');
+  });
+
+  it('brak podstawy prawnej limitu wysokości jest błędem', () => {
+    const d = rules();
+    delete d.kraje.PL.limit_prawny_podstawa;
+    expect(validateRules(d, zakresy).map((x) => x.path)).toContain('kraje.PL.limit_prawny_podstawa');
   });
 
   it('wysięg z tyłu null wymaga opisu w uwagach', () => {

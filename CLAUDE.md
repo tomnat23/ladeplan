@@ -33,8 +33,8 @@ docs/
 3. **Commity:** conventional commits (`feat:`, `fix:`, `test:`, `docs:`), na koniec etapu tag `v0.X`. Bez pusha, dopóki nie potwierdzę.
 4. **Żadnych tekstów na sztywno w HTML/JS.** Każdy napis interfejsu musi mieć klucz w `pl.json`, `de.json` i `en.json`.
 5. **Reguły i limity tylko w `data/*.json`, nigdy w kodzie.** Każdy limit lawety ma pole `zrodlo`: `zmierzone`, `z_zaladunkow` albo `szacunek`.
-6. **Silnik zawsze podaje powód odrzucenia** (np. „Auto 4: wysokość 4,03 m > 3,95 m”), a każdy wynik ma etykietę „plan orientacyjny”.
-7. **Twarde limity:** wysokość całkowita 4,00 m minus margines 5 cm, masa jednostki, masa na platformę, suma wysokości pary góra–dół, długość i wysięg według profilu kraju. Szerokość auta powyżej 1 950 mm bez lusterek daje ostrzeżenie.
+6. **Silnik zawsze podaje powód odrzucenia** (np. „Auto 4: wysokość 4,03 m > 4,00 m”), a każdy wynik ma etykietę „plan orientacyjny”.
+7. **Twarde limity:** wysokość całkowita do limitu firmowego `limit_firmowy_mm` (domyślnie 4 000 mm, edytowalny, bez dodatkowego marginesu); powyżej limitu prawnego `limit_prawny_mm` (DE 4,00 m, § 32 StVZO) wynik dostaje ostrzeżenie, nie błąd. Dalej: masa jednostki, masa na platformę, suma wysokości pary góra–dół, długość i wysięg według profilu kraju. Szerokość auta powyżej 1 950 mm bez lusterek daje ostrzeżenie.
 8. **Tylko fikcyjne dane** w repozytorium i w przykładach: bez prawdziwych klientów, numerów rejestracyjnych i VIN-ów.
 9. **Dane aut** pochodzą wyłącznie od producentów lub z cardata.wiki (licencja CC BY 4.0, z przypisaniem). Nie kopiuj danych z ADAC, Kaggle ani cudzych repozytoriów.
 10. **Zgłaszanie błędów:** gdy coś nie działa, opisz przyczynę i proponowaną poprawkę, zanim zmienisz kod.

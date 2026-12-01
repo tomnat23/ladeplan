@@ -7,7 +7,7 @@ import { getTrailerOverrides, saveTrailerOverride, removeTrailerOverride } from 
 import { validateTrailerProfile, ZRODLA, REGULY_WYSOKICH, LIMITY_JEDNOSTKI } from '../engine/schema.js';
 import { mergeTrailerProfiles, deepEqual, setAt, getAt } from '../engine/trailers.js';
 
-const KOLUMNY_LIMITOW = ['max_dlugosc_mm', 'max_wysokosc_mm', 'max_masa_kg', 'max_suma_wysokosci_pary_mm', 'szerokosc_przejazdu_mm'];
+const KOLUMNY_LIMITOW = ['max_dlugosc_mm', 'max_wysokosc_mm', 'wysokosc_pokladu_mm', 'max_masa_kg', 'max_suma_wysokosci_pary_mm', 'szerokosc_przejazdu_mm'];
 
 const state = {
   defaults: null, // data/trailers.json
@@ -151,7 +151,7 @@ function sekcjaJednostki(j, ji) {
   const thead = el(
     'tr',
     {},
-    ['kod', 'poziom', ...KOLUMNY_LIMITOW, 'para', 'kolejnosc_rozladunku'].map((c) => el('th', { scope: 'col', i18n: [`col.${c}`] })),
+    ['kod', 'poziom', ...KOLUMNY_LIMITOW, 'para', 'kolejnosc_rozladunku', 'wysieg'].map((c) => el('th', { scope: 'col', i18n: [`col.${c}`] })),
   );
   const wiersze = j.pozycje.map((p, pi) => {
     const pb = `${base}.pozycje.${pi}`;
@@ -168,6 +168,7 @@ function sekcjaJednostki(j, ji) {
       KOLUMNY_LIMITOW.map(komorkaLimitu),
       p.para ? el('td', { data: p.para }) : el('td', { class: 'muted', i18n: ['editor.no_pair'] }),
       el('td', { class: 'num-cell', data: String(p.kolejnosc_rozladunku) }),
+      p.wysieg ? el('td', { i18n: [`enum.wysieg.${p.wysieg}`] }) : el('td', { class: 'muted', i18n: ['editor.no_pair'] }),
     );
   });
   return el(

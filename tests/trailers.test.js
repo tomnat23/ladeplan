@@ -46,12 +46,35 @@ describe('data/trailers.json', () => {
     for (const p of data.profile) {
       for (const j of p.jednostki) {
         for (const poz of j.pozycje) {
-          for (const k of ['max_dlugosc_mm', 'max_wysokosc_mm', 'max_masa_kg']) {
+          for (const k of ['max_dlugosc_mm', 'max_wysokosc_mm', 'max_masa_kg', 'wysokosc_pokladu_mm']) {
             expect(poz[k]?.zrodlo, `${p.id}/${poz.kod}/${k}`).toBeTruthy();
           }
         }
       }
     }
+  });
+
+  it('górne pozycje: platforma + maks. wysokość pozycji sięga linii 4,00 m (decyduje linia, nie konstrukcja)', () => {
+    for (const p of data.profile) {
+      for (const j of p.jednostki) {
+        for (const poz of j.pozycje.filter((x) => x.poziom !== 'dol')) {
+          if (p.id === 'kassbohrer-metago-pro' && poz.kod === 'M1') continue; // wysokość wjazdu 2 050 mm (dane producenta)
+          expect(poz.wysokosc_pokladu_mm.wartosc + poz.max_wysokosc_mm.wartosc, `${p.id}/${poz.kod}`).toBeGreaterThanOrEqual(4000);
+        }
+      }
+    }
+  });
+
+  it('pozycje skrajne mają oznaczony wysięg (przód / tył)', () => {
+    const wysiegi = Object.fromEntries(
+      data.profile.map((p) => [p.id, p.jednostki.flatMap((j) => j.pozycje.filter((x) => x.wysieg).map((x) => `${x.kod}:${x.wysieg}`))]),
+    );
+    expect(wysiegi).toEqual({
+      'lohr-eurolohr-200': ['T1:przod', 'R3:tyl', 'R6:tyl'],
+      'rolfo-ego-539': ['T1:przod', 'R4:tyl', 'R7:tyl'],
+      'kassbohrer-metago-pro': ['M1:przod', 'A2:tyl', 'A4:tyl'],
+      'ciagnik-naczepa-ogolny': ['N4:tyl', 'N8:tyl'],
+    });
   });
 
   it('Rolfo EGO 539 ma 3 000 kg na każdą platformę', () => {
@@ -77,5 +100,26 @@ describe('data/trailers.json', () => {
   it('reguła wysokich aut jest ustawiona osobno dla każdego profilu', () => {
     const reguly = new Set(data.profile.map((p) => p.regula_wysokich));
     expect(reguly.size).toBe(2);
+  });
+});
+
+describe('zmiany użytkownika zapisane przed E4 (migracja)', () => {
+  it('profil bez wysokości platformy i wysięgu dostaje je z danych domyślnych, zmiany zostają', async () => {
+    const { mergeTrailerProfiles } = await import('../js/engine/trailers.js');
+    const stary = structuredClone(data.profile[0]);
+    for (const j of stary.jednostki) {
+      for (const p of j.pozycje) {
+        delete p.wysokosc_pokladu_mm;
+        delete p.wysieg;
+      }
+    }
+    stary.jednostki[0].ladownosc_kg = { wartosc: 7100, zrodlo: 'zmierzone' };
+    const { profile, odrzucone } = mergeTrailerProfiles(data, { [stary.id]: stary }, zakresy);
+    expect(odrzucone).toEqual([]);
+    const p = profile[0];
+    expect(p.zmieniony).toBe(true);
+    expect(p.profil.jednostki[0].ladownosc_kg.wartosc).toBe(7100);
+    expect(p.profil.jednostki[0].pozycje[0].wysokosc_pokladu_mm).toEqual(data.profile[0].jednostki[0].pozycje[0].wysokosc_pokladu_mm);
+    expect(p.profil.jednostki[0].pozycje[0].wysieg).toBe('przod');
   });
 });

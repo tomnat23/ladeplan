@@ -68,7 +68,7 @@ describe('użycie kluczy w kodzie', () => {
     const s = await import('../js/engine/schema.js');
     const need = [
       ...s.LIMITY_JEDNOSTKI.map(([k]) => `field.${k}`),
-      ...['kod', 'poziom', 'para', 'kolejnosc_rozladunku', ...s.LIMITY_POZYCJI.map(([k]) => k), 'max_suma_wysokosci_pary_mm', 'szerokosc_przejazdu_mm'].map(
+      ...['kod', 'poziom', 'para', 'kolejnosc_rozladunku', ...s.LIMITY_POZYCJI.map(([k]) => k), 'max_suma_wysokosci_pary_mm', 'szerokosc_przejazdu_mm', 'wysieg'].map(
         (c) => `col.${c}`,
       ),
     ];
@@ -83,6 +83,7 @@ describe('użycie kluczy w kodzie', () => {
       ...s.TYPY_JEDNOSTEK.map((v) => `enum.typ.${v}`),
       ...s.REGULY_WYSOKICH.map((v) => `enum.regula.${v}`),
       ...s.RODZAJE_ZESTAWU.map((v) => `enum.rodzaj.${v}`),
+      ...s.WYSIEGI.map((v) => `enum.wysieg.${v}`),
     ];
     // err() w schema.js rzuca wyjątek dla kodu spoza ERROR_CODES, więc ta lista jest pełna.
     for (const c of s.ERROR_CODES) need.push(`error.${c}`);

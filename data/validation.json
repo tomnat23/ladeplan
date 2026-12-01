@@ -11,6 +11,7 @@
     "pozycja_max_dlugosc_mm": { "min": 3000, "max": 6500 },
     "pozycja_max_wysokosc_mm": { "min": 1200, "max": 2800 },
     "pozycja_max_masa_kg": { "min": 1000, "max": 3500 },
+    "pozycja_wysokosc_pokladu_mm": { "min": 300, "max": 3000 },
     "pozycja_max_suma_wysokosci_pary_mm": { "min": 2400, "max": 4500 },
     "kolejnosc_rozladunku": { "min": 1, "max": 14 }
   },
@@ -28,12 +29,13 @@
     "ilosc": { "min": 1, "max": 14 }
   },
   "przepisy": {
-    "max_wysokosc_mm": { "min": 3500, "max": 4500 },
+    "limit_wysokosci_mm": { "min": 3500, "max": 4500 },
     "max_dlugosc_mm": { "min": 10000, "max": 25000 },
     "wysieg_mm": { "min": 0, "max": 3500 },
     "krotka_trasa_km": { "min": 1, "max": 1000 },
     "max_dmc_zestawu_kg": { "min": 10000, "max": 60000 },
-    "margines_wysokosci_mm": { "min": 0, "max": 300 },
+    "prog_wysokiego_auta_mm": { "min": 1200, "max": 2500 },
+    "prog_ciezkiego_auta_kg": { "min": 500, "max": 4500 },
     "ostrzezenie_szerokosc_mm": { "min": 1500, "max": 2600 },
     "ostrzezenie_masa_auta_kg": { "min": 1000, "max": 10000 },
     "dodatek_box_dachowy_mm": { "min": 0, "max": 1000 }

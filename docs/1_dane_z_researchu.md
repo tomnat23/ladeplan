@@ -36,7 +36,7 @@ Wszystkie limity miejsc na lawetach poniżej to **szacunki**: producenci nie pub
 | DMC zestawu | 40 t | 40 t | 40 t | 40 t | 40 t |
 
 Zasady wspólne dla wszystkich krajów:
-- margines bezpieczeństwa wysokości: 50 mm,
+- ~~margines bezpieczeństwa wysokości: 50 mm~~ – zastąpiony w E4 (decyzja 2026-12-01): planowanie do limitu firmowego (domyślnie 4,00 m), powyżej limitu prawnego ostrzeżenie,
 - ostrzeżenie, gdy auto ma powyżej 1 950 mm szerokości bez lusterek,
 - ostrzeżenie dla aut powyżej 4 500 kg (VDI 2700 Blatt 8.2).
 
