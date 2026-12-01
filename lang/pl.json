@@ -350,5 +350,6 @@
   "engine.reason.removed_manually": "zdjęte z lawety ręcznie",
   "engine.reason.fits_free_position": "pasuje na wolną pozycję {pozycja} (laweta {laweta}) – przeciągnij tam",
   "engine.warning.route_mixed": "trasa {trasa} na lawecie trasy {trasa_lawety}",
-  "result.move_warning": "Zmiana bez naruszenia twardych reguł, ale sprawdź:"
+  "result.move_warning": "Zmiana bez naruszenia twardych reguł, ale sprawdź:",
+  "engine.car_group": "{n}× {nazwa}: "
 }

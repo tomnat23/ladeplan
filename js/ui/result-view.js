@@ -9,7 +9,7 @@ import { wczytajUstawienia, wczytajWybor, rozwinLawety } from '../settings.js';
 import { planujZaladunek } from '../engine/plan.js';
 import { kontekstKraju } from '../engine/checks.js';
 import { formatujParametry, kluczKomunikatu } from '../engine/format.js';
-import { budujStan, przesun, przelicz, noweBledy, noweOstrzezenia, autaNaLawecie } from '../result/model.js';
+import { budujStan, przesun, przelicz, noweBledy, noweOstrzezenia, grupujKomunikaty, autaNaLawecie } from '../result/model.js';
 import { klasaPostoju } from '../result/layout.js';
 
 let root;
@@ -50,6 +50,26 @@ function planuj() {
   historia = [];
   ostatniRuch = null;
   wybrane = null;
+}
+
+// Ostrzeżenia pogrupowane: „6× Tesla Model Y: szerokość …”; pojedyncze jak zwykle „Auto N (nazwa): …”.
+function komunikatyGrupami(lista, rodzaj) {
+  return grupujKomunikaty(lista).map((g) => {
+    if (g.auta.length < 2) return komunikat(g, rodzaj);
+    const p = fmt(g.params);
+    const auto = znajdzAuto(g.auta[0]);
+    return el(
+      'li',
+      { class: `msg msg-${rodzaj} msg-group`, 'data-kod': g.kod, 'data-auta': g.auta.join(',') },
+      el('span', { i18n: ['engine.car_group', { n: g.auta.length, nazwa: auto ? krotkaNazwa(auto) : g.params.nazwa }] }),
+      el('span', { i18n: [kluczKomunikatu(g, rodzaj), p] }),
+    );
+  });
+}
+
+function znajdzAuto(nr) {
+  for (const l of stan.lawety) for (const a of autaNaLawecie(l)) if (a.nr === nr) return a;
+  return stan.nieprzydzielone.find((n) => n.auto.nr === nr)?.auto ?? null;
 }
 
 // Krótka nazwa na schemacie: marka + model z pozycji zlecenia.
@@ -108,7 +128,7 @@ function alertRuchu() {
     { id: 'move-alert', class: `alert ${klasa}`, role: zle || uwagi.length ? 'alert' : 'status', 'data-ok': String(!zle) },
     el('p', { i18n: [zle ? 'result.move_broken' : uwagi.length ? 'result.move_warning' : 'result.move_ok'] }),
     zle ? el('ul', { class: 'msgs' }, ostatniRuch.nowe.map((k) => komunikat(k, 'reason'))) : null,
-    uwagi.length ? el('ul', { class: 'msgs' }, uwagi.map((k) => komunikat(k, 'warning'))) : null,
+    uwagi.length ? el('ul', { class: 'msgs' }, komunikatyGrupami(uwagi, 'warning')) : null,
     el('button', { type: 'button', id: 'move-undo', class: 'button secondary small', i18n: ['result.undo'], onclick: cofnij }),
   );
 }
@@ -223,7 +243,7 @@ function sekcjaLawety(l, wl) {
       ? el('div', { class: 'trailer-errors' }, el('h3', { i18n: ['result.errors_title'] }), el('ul', { class: 'msgs' }, wl.bledy.map((k) => komunikat(k, 'reason'))))
       : null,
     wl.ostrzezenia.length
-      ? el('div', { class: 'trailer-warnings' }, el('h3', { i18n: ['result.warnings_title'] }), el('ul', { class: 'msgs' }, wl.ostrzezenia.map((k) => komunikat(k, 'warning'))))
+      ? el('div', { class: 'trailer-warnings' }, el('h3', { i18n: ['result.warnings_title'] }), el('ul', { class: 'msgs' }, komunikatyGrupami(wl.ostrzezenia, 'warning')))
       : null,
   );
 }

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { readJson } from './helpers.js';
 import { planujZaladunek } from '../js/engine/plan.js';
 import { kontekstKraju } from '../js/engine/checks.js';
-import { budujStan, przesun, przelicz, noweBledy, noweOstrzezenia, paskiMasy, autaNaLawecie, KODY_UI } from '../js/result/model.js';
+import { budujStan, przesun, przelicz, noweBledy, noweOstrzezenia, grupujKomunikaty, paskiMasy, autaNaLawecie, KODY_UI } from '../js/result/model.js';
 import { KODY_POWODOW, KODY_OSTRZEZEN, STATUSY } from '../js/engine/format.js';
 
 const rules = readJson('data/rules.json');
@@ -153,5 +153,42 @@ describe('teksty ekranu wyniku', () => {
 
   it('etykieta: „plan orientacyjny – decyzję podejmuje kierowca”', () => {
     expect(readJson('lang/pl.json')['engine.label.plan_orientacyjny']).toBe('Plan orientacyjny – decyzję podejmuje kierowca.');
+  });
+});
+
+describe('grupujKomunikaty', () => {
+  const w = (nr, nazwa = 'Tesla Model Y', extra = {}) => ({ kod: 'wide_car', params: { nr, nazwa, szerokosc_mm: 1982, limit_mm: 1950, ...extra } });
+
+  it('takie same ostrzeżenia różnych aut → jedna linia z liczbą aut', () => {
+    const g = grupujKomunikaty([w(1), w(2), w(3)]);
+    expect(g).toEqual([{ kod: 'wide_car', params: { nr: 1, nazwa: 'Tesla Model Y', szerokosc_mm: 1982, limit_mm: 1950 }, auta: [1, 2, 3] }]);
+  });
+
+  it('pozycja nie rozbija grupy; inny model, inna wartość albo inny kod – osobne linie, kolejność pierwszego wystąpienia', () => {
+    const g = grupujKomunikaty([
+      w(1, 'Tesla Model Y', { pozycja: 'T2' }),
+      { kod: 'heavy_car', params: { nr: 1, nazwa: 'Tesla Model Y', masa_kg: 4600, limit_kg: 4500 } },
+      w(2, 'Tesla Model Y', { pozycja: 'R3' }),
+      w(3, 'Kia EV9'),
+      w(4, 'Tesla Model Y', { szerokosc_mm: 1999 }),
+    ]);
+    expect(g.map((x) => [x.kod, x.params.nazwa, x.auta])).toEqual([
+      ['wide_car', 'Tesla Model Y', [1, 2]],
+      ['heavy_car', 'Tesla Model Y', [1]],
+      ['wide_car', 'Kia EV9', [3]],
+      ['wide_car', 'Tesla Model Y', [4]],
+    ]);
+  });
+
+  it('komunikaty bez auta (np. ładowność) zostają pojedynczo', () => {
+    const k = { kod: 'unit_payload', params: { jednostka: '@engine.unit.przyczepa', masa_kg: 10540, limit_kg: 9400 } };
+    expect(grupujKomunikaty([k, k])).toEqual([{ ...k, auta: [] }, { ...k, auta: [] }]);
+  });
+
+  it('przykład Tesli: 6 ostrzeżeń o szerokości → 1 grupa z 6 autami', () => {
+    const { stan } = start([z('tesla-model-y-juniper', { ilosc: 10 })], [LOHR]);
+    const g = grupujKomunikaty(przelicz(stan, ctx).lawety[0].ostrzezenia);
+    expect(g).toHaveLength(1);
+    expect(g[0].auta).toEqual([1, 2, 3, 4, 5, 6]);
   });
 });

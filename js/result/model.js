@@ -151,3 +151,28 @@ function nowe(przed, po, pole) {
 }
 export const noweBledy = (przed, po) => nowe(przed, po, 'bledy');
 export const noweOstrzezenia = (przed, po) => nowe(przed, po, 'ostrzezenia');
+
+// Takie same komunikaty różnych aut → jedna linia { kod, params (pierwszego auta), auta: [nr…] }.
+// Klucz: kod + parametry bez numeru auta i pozycji (nazwa modelu i wartości muszą się zgadzać).
+// Komunikaty bez auta (np. ładowność jednostki) zostają pojedynczo z auta: [].
+export function grupujKomunikaty(lista) {
+  const grupy = [];
+  const wg = new Map();
+  for (const k of lista) {
+    if (k.params?.nr === undefined) {
+      grupy.push({ ...k, auta: [] });
+      continue;
+    }
+    const { nr, pozycja, ...reszta } = k.params;
+    const klucz = `${k.kod}|${JSON.stringify(reszta)}`;
+    const g = wg.get(klucz);
+    if (g) {
+      if (!g.auta.includes(nr)) g.auta.push(nr);
+    } else {
+      const nowa = { ...k, auta: [nr] };
+      wg.set(klucz, nowa);
+      grupy.push(nowa);
+    }
+  }
+  return grupy;
+}

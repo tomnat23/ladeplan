@@ -19,3 +19,5 @@ Regresja: E1 (strona się ładuje, przełącznik języka), E3-3 (dodanie auta z 
 
 ## Wynik (2026-12-01)
 E5-1 … E5-8 zaliczone. PL/DE/EN: `#/wynik` 78, `#/ustawienia` 25, `#/zlecenie` 68 tekstów – 0 niezgodności, 0 tekstów na sztywno. Telefon 375×667: brak poziomego przewijania na 5 ekranach × 3 języki. Konsola: 0 błędów, 0 ostrzeżeń.
+
+Poprawka (fix): takie same ostrzeżenia grupowane – przykład: jedna linia „6× Tesla Model Y: szerokość 1,98 m bez lusterek > 1,95 m – sprawdź przejazd” (PL/DE/EN), 0 tekstów na sztywno, konsola czysta.
