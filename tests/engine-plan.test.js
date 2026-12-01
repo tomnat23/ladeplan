@@ -40,7 +40,7 @@ const przydzielone = (wynik) => wynik.lawety.flatMap((l) => l.przydzial.map((x) 
 const nrNaLawecie = (l) => l.przydzial.map((x) => x.auto.nr).sort((a, b) => a - b);
 const jakoMapa = (l) => Object.fromEntries(l.przydzial.map((x) => [x.pozycja, x.auto]));
 
-describe('10 × Tesla Model Y na Eurolohr 200 (kalibracja: 6 szt. – praktyka dyspozytora)', () => {
+describe('praktyka dyspozytora: 10 × Tesla Model Y na Eurolohr 200 → wchodzi 6', () => {
   const w = plan([z('tesla-model-y-juniper', { ilosc: 10 })], [LOHR]);
   const nazwa = 'Tesla Model Y Juniper (lifting 2025)';
 
@@ -68,6 +68,26 @@ describe('10 × Tesla Model Y na Eurolohr 200 (kalibracja: 6 szt. – praktyka d
   it('przydział nie łamie żadnej reguły, etykieta „plan orientacyjny”', () => {
     expect(sprawdzPrzydzial(LOHR, jakoMapa(w.lawety[0]), kontekstKraju(rules, 'DE')).bledy).toEqual([]);
     expect(w.etykieta).toBe('plan_orientacyjny');
+  });
+});
+
+describe('praktyka dyspozytora: 9 × Škoda Octavia IV na Eurolohr 200 → wchodzi 8', () => {
+  const w = plan([z('skoda-octavia-iv', { ilosc: 9 })], [LOHR]);
+
+  it('wchodzi 8, 1 nie wchodzi', () => {
+    expect(w.status).toBe('nie_miesci_sie');
+    expect(przydzielone(w).map((a) => a.nr).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(w.nieprzydzielone.map((n) => n.auto.nr)).toEqual([9]);
+  });
+
+  it('konkretny powód: długość 4,71 m > 4,60 m na pozycji T4 (limit z załadunków)', () => {
+    expect(w.nieprzydzielone[0].powody).toEqual([
+      { kod: 'length_position', params: { nr: 9, nazwa: 'Škoda Octavia IV (NX)', dlugosc_mm: 4709, limit_mm: 4600, pozycja: 'T4' } },
+    ]);
+  });
+
+  it('przydział nie łamie żadnej reguły', () => {
+    expect(sprawdzPrzydzial(LOHR, jakoMapa(w.lawety[0]), kontekstKraju(rules, 'DE')).bledy).toEqual([]);
   });
 });
 
